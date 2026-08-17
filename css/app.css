@@ -1,0 +1,1160 @@
+/* ============================================================
+   Magic 2.0 — стили по макету Figma «Макет №1 — основной»
+   Дизайн-токены перенесены из переменных Figma.
+   ============================================================ */
+
+:root {
+    /* Цвета — Light-тема (из переменных Figma) */
+    --color-primary: #FF0078;            /* Light/Sidebar/Selected/Icon, Hover/Icon */
+    --color-primary-pressed: #DD0068;    /* Light/Button/Tertiary/Pressed/Icon */
+    --color-primary-bg: #FFEBF4;         /* Light/Sidebar/Selected/Fill */
+    --color-secondary-100: #323E48;      /* Сolor/Light/Secondary/100 — основной текст */
+    --color-secondary-80: #4E6170;       /* Сolor/Light/Secondary/80 */
+    --color-secondary-70: #6A8398;       /* Сolor/Light/Secondary/70 — вторичные иконки */
+    --color-secondary-60: #92A5B4;       /* Сolor/Light/Secondary/60 — «Ещё/Скрыть» */
+    --color-secondary-30: #CFD7DD;       /* Сolor/Light/Secondary/30 — границы, пустые звёзды */
+    --color-placeholder: #BBC6CF;        /* Light/TextField/Empty/Default/Text */
+    --color-divider: #E3E7EB;            /* Light/Divider/Primary/20 */
+    --color-field-bg: #F4F6F8;           /* фон поиска в сайдбаре */
+    --color-tertiary-bg: #F7F8F9;        /* Light/Button/Tertiary/Default/Fill */
+    --color-surface: #FFFFFF;            /* Light/Surface/White */
+
+    /* Шрифты.
+       В макете заголовки — «Mont SemiBold». Mont — коммерческий шрифт;
+       если он приобретён, положите файлы в public/fonts и раскомментируйте
+       @font-face ниже. До тех пор используется Montserrat (ближайший аналог). */
+    --font-heading: 'Mont', 'Montserrat', -apple-system, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+    /* Тень карточек: Shadow/Layer из Figma */
+    --shadow-layer: 0 4px 4px rgba(56, 62, 73, 0.04), 0 8px 24px rgba(56, 62, 73, 0.08);
+
+    --sidebar-width: 280px;
+    --header-height: 65px;
+    --radius-s: 8px;
+    --radius-m: 12px;
+    --radius-l: 16px;                    /* карточка входа */
+
+    /* Экран авторизации — значения, которых не было в палитре навигации */
+    --color-bg-muted: #F9FAFB;           /* фон страницы авторизации */
+    --color-field-placeholder: #94A6B5;  /* плейсхолдер полей формы (см. примечание в README) */
+    --shadow-card: 0 8px 24px rgba(56, 62, 73, 0.06);
+
+    /* Полоса прокрутки — компонент «Scrollbar / Vertical» из макета.
+       Дорожка 12 px без стрелок; ползунок 6 px в покое и 8 px при наведении. */
+    --scrollbar-width: 12px;
+    --scrollbar-thumb: var(--color-placeholder);          /* #BBC6CF — Default */
+    --scrollbar-thumb-hover: var(--color-secondary-70);   /* #6A8398 — Hover */
+    --scrollbar-thumb-active: var(--color-secondary-80);  /* #4E6170 — Dragging */
+    --scrollbar-track-hover: var(--color-field-bg);       /* #F4F6F8 — Hover/Dragging */
+}
+
+/* @font-face для фирменного шрифта Mont (если файлы добавлены):
+@font-face {
+    font-family: 'Mont';
+    src: url('../fonts/Mont-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+*/
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-secondary-100);
+    background: var(--color-surface);
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.icon {
+    display: block;
+    flex-shrink: 0;
+}
+
+.icon--16 {
+    width: 16px;
+    height: 16px;
+}
+
+.icon--18 {
+    width: 18px;
+    height: 18px;
+}
+
+.icon--20 {
+    width: 20px;
+    height: 20px;
+}
+
+.icon--24 {
+    width: 24px;
+    height: 24px;
+}
+
+/* ============================================================
+   Логотип (текстовая версия по мотивам макета;
+   замените на фирменный SVG, когда он будет доступен)
+   ============================================================ */
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.5px;
+    color: #111111;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.logo-text__i {
+    position: relative;
+    display: inline-block;
+}
+
+.logo-text__dot {
+    position: absolute;
+    top: 1px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
+    background: var(--color-primary);
+}
+
+/* ============================================================
+   Каркас страницы
+
+   Высота окна фиксирована, а прокручиваются две области отдельно —
+   сайдбар и контент. Так полоса прокрутки контента начинается под
+   шапкой, как в макете (инстанс «Scrollbar — контент», y = 73 при
+   шапке 65 px), а шапка и логотип остаются на месте.
+   ============================================================ */
+
+.app {
+    display: flex;
+    align-items: stretch;
+    height: 100vh;
+    height: 100dvh; /* корректная высота на мобильных с динамическими панелями */
+    overflow: hidden;
+}
+
+.app__main {
+    flex: 1 1 0;
+    min-width: 1px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Прокручиваемая область контента (под шапкой) */
+.app__content {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   Полоса прокрутки — компонент «Scrollbar / Vertical» из макета
+
+   Дорожка 12 px, стрелок нет, полоса лежит поверх контента:
+     Default   — дорожка прозрачная, ползунок 6 px #BBC6CF, радиус 3
+     Hover     — дорожка #F4F6F8,   ползунок 8 px #6A8398, радиус 4
+     Dragging  — дорожка #F4F6F8,   ползунок 8 px #4E6170, радиус 4
+
+   Толщина ползунка внутри дорожки задаётся прозрачной рамкой
+   и background-clip: content-box, поэтому 6 → 8 px получается
+   уменьшением рамки с 3 до 2 px. Видимый радиус равен
+   border-radius минус ширина рамки: 6 − 3 = 3 и 6 − 2 = 4.
+   ============================================================ */
+
+.scroll-area {
+    /* Место под дорожку зарезервировано всегда: в покое дорожка прозрачна
+       и незаметна, зато вёрстка не дёргается на 12 px, когда полоса
+       появляется — а появляется она здесь динамически (карточки
+       «Избранного» и список «Закреплённые» растут при добавлении звёзд).
+       Свойство стандартное и с ::-webkit-scrollbar не конфликтует. */
+    scrollbar-gutter: stable;
+}
+
+/* Firefox и прочие браузеры без ::-webkit-scrollbar: доступны только
+   толщина и цвет ползунка, состояний наведения нет.
+
+   ВАЖНО: правила ниже обязательно под @supports-щитом. В Chrome 121+
+   стандартное scrollbar-width имеет приоритет и полностью отключает
+   стилизацию через ::-webkit-scrollbar — тогда вместо компонента из
+   макета получается системная полоса 10 px. Щит отдаёт Chrome и Safari
+   детальную реализацию, а Firefox — стандартный фолбэк. */
+@supports not selector(::-webkit-scrollbar) {
+    .scroll-area {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+}
+
+/* WebKit / Blink */
+.scroll-area::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+}
+
+.scroll-area::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 6px;
+}
+
+/* Hover: дорожка подсвечивается, ползунок толще и темнее */
+.scroll-area::-webkit-scrollbar-track:hover,
+.scroll-area::-webkit-scrollbar-track:vertical:hover {
+    background-color: var(--scrollbar-track-hover);
+}
+
+.scroll-area::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+    border-width: 2px;
+}
+
+/* Dragging */
+.scroll-area::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+    border-width: 2px;
+}
+
+/* Стрелок в компоненте нет */
+.scroll-area::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.scroll-area::-webkit-scrollbar-corner {
+    background-color: transparent;
+}
+
+/* ============================================================
+   Сайдбар (Sidebar3)
+   ============================================================ */
+
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-divider);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Свёрнутое состояние (Desktop-10/11): сайдбар скрыт,
+   логотип и бургер переезжают в шапку */
+body.sidebar-collapsed .sidebar {
+    display: none;
+}
+
+.sidebar__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1 1 0;
+    gap: 40px;
+}
+
+.sidebar__top {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Лого-строка */
+.logo-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 32px;
+    padding-left: 4px;
+}
+
+.burger-btn {
+    width: 40px;
+    height: 40px;
+    padding: 8px 12px;
+    border-radius: var(--radius-s);
+    background: var(--color-divider);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    transition: background-color 0.15s ease;
+}
+
+.burger-btn:hover {
+    background: var(--color-secondary-30);
+}
+
+.logo {
+    display: block;
+    height: 32px;
+    width: 146px;
+}
+
+.logo img,
+.logo svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------
+   Поля ввода с заливкой.
+   Общая основа для поиска в меню (.sidebar-search) и полей формы
+   авторизации (.field__control): одна заливка, один радиус.
+   Различаются только размеры и типографика.
+   ------------------------------------------------------------ */
+.sidebar-search,
+.field__control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: var(--radius-s);
+    background: var(--color-field-bg);
+}
+
+.sidebar-search__input,
+.field__input {
+    flex: 1 1 0;
+    min-width: 1px;
+    border: 0;
+    background: transparent;
+    color: var(--color-secondary-100);
+    outline: none;
+    padding: 0;
+}
+
+/* Поиск по меню */
+.sidebar-search {
+    padding: 10px 12px;
+    color: var(--color-placeholder);
+}
+
+.sidebar-search__input {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.sidebar-search__input::placeholder {
+    color: var(--color-placeholder);
+}
+
+/* Основные пункты меню (X / Sidebar / Primary Item) */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    padding: 8px;
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+    text-align: left;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-item__body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 0;
+    min-width: 1px;
+}
+
+.nav-item__icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-secondary-100);
+}
+
+.nav-item__label {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-secondary-100);
+    flex: 1 1 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-item__chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--color-secondary-100);
+}
+
+.nav-item:hover .nav-item__label,
+.nav-item:hover .nav-item__icon,
+.nav-item:hover .nav-item__chevron {
+    color: var(--color-primary);
+}
+
+/* Выбранный пункт (Property 2=Selected) */
+.nav-item--selected {
+    background: var(--color-primary-bg);
+}
+
+.nav-item--selected .nav-item__label,
+.nav-item--selected .nav-item__icon,
+.nav-item--selected .nav-item__chevron {
+    color: var(--color-primary);
+}
+
+/* Закреплённые */
+.pinned {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Мелкая подпись-заголовок: «Закреплённые» в сайдбаре и подписи над
+   полями формы. Размер, насыщенность и цвет общие; шрифт различается,
+   потому что так в макетах (см. примечание в README). */
+.pinned__title,
+.field__label {
+    font-weight: 500;
+    font-size: 12px;
+    /* Высота строки задана явно (в макетах текст занимает 15 px). С
+       line-height: normal высота зависит от того, загрузился ли Montserrat,
+       и карточка входа «дышала» бы на пару пикселей. */
+    line-height: 15px;
+    color: var(--color-secondary-70);
+    margin: 0;
+}
+
+.pinned__title {
+    font-family: var(--font-body);
+}
+
+.pinned-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--radius-s);
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.pinned-item:hover {
+    background: var(--color-field-bg);
+}
+
+.pinned-item__star {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary);
+}
+
+.pinned-item__label {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-secondary-80);
+}
+
+.pinned__empty {
+    margin: 0;
+    padding: 4px 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--color-placeholder);
+}
+
+/* Нижний блок сайдбара */
+.sidebar__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ============================================================
+   Шапка (Header)
+   ============================================================ */
+
+.header {
+    height: var(--header-height);
+    flex-shrink: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px 0 16px;
+    z-index: 10;
+}
+
+/* Левая часть шапки — видна только при свёрнутом сайдбаре
+   (вариант Header «Top bar with logo open») */
+.header__left {
+    display: none;
+    align-items: center;
+    gap: 24px;
+}
+
+body.sidebar-collapsed .header__left {
+    display: flex;
+}
+
+body.sidebar-collapsed .header__left .burger-btn {
+    background: var(--color-tertiary-bg);
+}
+
+body.sidebar-collapsed .header__left .burger-btn:hover {
+    background: var(--color-divider);
+}
+
+.header__right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+}
+
+.header__actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-secondary-70);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--color-tertiary-bg);
+    color: var(--color-secondary-100);
+}
+
+/* Круглая кнопка поиска скрывается, когда виден текстовый поиск */
+body.sidebar-collapsed .icon-btn--search {
+    display: none;
+}
+
+/* Поиск в шапке — только при свёрнутом сайдбаре */
+.header-search {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    width: 260px;
+    height: 32px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-secondary-30);
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+}
+
+body.sidebar-collapsed .header-search {
+    display: flex;
+}
+
+.header-search .icon {
+    color: var(--color-placeholder);
+}
+
+.header-search__input {
+    flex: 1 1 0;
+    min-width: 1px;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-secondary-100);
+    outline: none;
+    padding: 0;
+}
+
+.header-search__input::placeholder {
+    color: var(--color-placeholder);
+}
+
+/* ============================================================
+   Контент
+   ============================================================ */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 44px 44px;
+}
+
+.page[hidden] {
+    display: none;
+}
+
+.page--apps {
+    gap: 20px;
+    padding-top: 18px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--color-secondary-100);
+}
+
+.page-title__marker {
+    width: 18px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    color: var(--color-primary);
+}
+
+/* ============================================================
+   Экран «Избранное»: карточки
+   ============================================================ */
+
+.fav-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0 6px;
+}
+
+.fav-grid__col {
+    flex: 1 1 0;
+    min-width: 1px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.fav-card {
+    width: 100%;
+    background: var(--color-surface);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-layer);
+    padding: 20px 21px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fav-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    text-align: left;
+}
+
+.fav-card__title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--color-secondary-100);
+    margin: 0;
+}
+
+.fav-card__icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-secondary-70);
+}
+
+.fav-card__chevron {
+    width: 24px;
+    height: 24px;
+    color: var(--color-secondary-100);
+    transition: transform 0.2s ease;
+}
+
+/* Раскрывающаяся секция (Fav section) */
+.fav-card--section .fav-card__head {
+    cursor: pointer;
+}
+
+.fav-card__list {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.fav-card--open .fav-card__list {
+    display: flex;
+}
+
+.fav-card--open .fav-card__chevron {
+    transform: rotate(90deg);
+}
+
+.fav-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.fav-list-item__point {
+    width: 24px;
+    height: 24px;
+    color: var(--color-secondary-30);
+}
+
+.fav-list-item__label {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-secondary-100);
+}
+
+.fav-list-item:hover .fav-list-item__label {
+    color: var(--color-primary);
+}
+
+/* Подсказки при пустом избранном */
+.fav-card__empty,
+.fav-empty {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-secondary-60);
+}
+
+.fav-empty {
+    padding: 8px 6px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* ============================================================
+   Экран «Приложения»
+   ============================================================ */
+
+.apps-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.apps-grid__col {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.app-listing {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.app-listing__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.app-listing__category {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.app-listing__category-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--color-secondary-100);
+    margin: 0;
+}
+
+.app-listing__unit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-listing__unit-label {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-secondary-100);
+}
+
+.app-listing__unit-label:hover {
+    color: var(--color-primary);
+}
+
+/* Звёзды избранного */
+.star-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-secondary-30);
+    transition: color 0.15s ease;
+}
+
+.star-btn:hover {
+    color: var(--color-secondary-60);
+}
+
+.star-btn--s {
+    width: 16px;
+    height: 16px;
+}
+
+.star-btn--l {
+    width: 24px;
+    height: 24px;
+}
+
+.star-btn .star-filled {
+    display: none;
+}
+
+.star-btn--active {
+    color: var(--color-primary);
+}
+
+.star-btn--active:hover {
+    color: var(--color-primary-pressed);
+}
+
+.star-btn--active .star-outline {
+    display: none;
+}
+
+.star-btn--active .star-filled {
+    display: block;
+}
+
+/* Скрытие элементов за пределами лимита («Ещё»/«Скрыть») */
+.app-listing--collapsed .app-listing__unit--extra {
+    display: none;
+}
+
+.collapse-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-secondary-60);
+}
+
+.collapse-btn:hover {
+    color: var(--color-secondary-70);
+}
+
+.collapse-btn__chevron {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.2s ease;
+}
+
+.app-listing:not(.app-listing--collapsed) .collapse-btn__chevron {
+    transform: rotate(180deg);
+}
+
+/* ============================================================
+   Адаптив (макет — desktop 1440; ниже — деградация сеток)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .fav-grid {
+        flex-direction: column;
+    }
+
+    .apps-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        z-index: 20;
+        box-shadow: var(--shadow-layer);
+    }
+
+    .page {
+        padding: 32px 20px;
+    }
+}
+
+/* ============================================================
+   Экран авторизации
+   (макет «Авторизация — Desktop», node 2051:2)
+
+   Переиспользует всё, что уже есть у навигации: токены палитры
+   (--color-divider, --color-field-bg, --color-secondary-70,
+   --color-primary, --radius-s), шрифты, партиал логотипа и общую
+   основу полей ввода (.field__control группируется с .sidebar-search).
+   ============================================================ */
+
+.auth {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--color-bg-muted);
+}
+
+.auth-card {
+    width: 440px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    background: var(--color-surface);
+    border-radius: var(--radius-l);
+
+    /* Рамка нарисована inset-тенью, а не border: в Figma рамка не влияет
+       на внутренние размеры, и при border: 1px блок полей получился бы
+       342 px вместо 344 из макета. */
+    box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-divider);
+}
+
+.auth-card__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.auth-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ------------------------------------------------------------
+   Поле формы: подпись + поле с заливкой
+   ------------------------------------------------------------ */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field__label {
+    font-family: var(--font-heading);
+}
+
+.field__control {
+    padding: 14px 16px;
+}
+
+.field__input {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.field__input::placeholder {
+    color: var(--color-field-placeholder);
+}
+
+/* Фокус — кольцо цветом Sidebar/Selected/Fill из палитры.
+   ДОБАВЛЕНО СВЕРХ МАКЕТА: состояния фокуса дизайнер не рисовал. */
+.field__control:focus-within {
+    box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+/* Кнопка-глаз «показать пароль».
+   ДОБАВЛЕНО СВЕРХ МАКЕТА. */
+.field__reveal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    /* Кнопка выше строки ввода (24 против 20 px), поэтому без этого
+       отступа поле пароля стало бы 52 px вместо 48 из макета.
+       Отрицательный margin оставляет площадь нажатия 24 px,
+       но не растягивает поле. */
+    margin-block: -2px;
+    color: var(--color-secondary-70);
+    transition: color 0.15s ease;
+}
+
+.field__reveal:hover {
+    color: var(--color-secondary-100);
+}
+
+.field__reveal .icon-eye-off {
+    display: none;
+}
+
+.field__reveal[aria-pressed='true'] .icon-eye {
+    display: none;
+}
+
+.field__reveal[aria-pressed='true'] .icon-eye-off {
+    display: block;
+}
+
+/* Ошибка заполнения.
+   ДОБАВЛЕНО СВЕРХ МАКЕТА: отдельного цвета ошибки в палитре нет,
+   поэтому взят основной акцент — см. примечание в README. */
+.field--error .field__control {
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.field__error {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-primary);
+}
+
+.field:not(.field--error) .field__error {
+    display: none;
+}
+
+/* ------------------------------------------------------------
+   Кнопка (переиспользуемая)
+   ------------------------------------------------------------ */
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border-radius: var(--radius-s);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    transition: background-color 0.15s ease;
+}
+
+.btn--block {
+    width: 100%;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-pressed);
+}
+
+.btn--primary:focus-visible {
+    outline: 2px solid var(--color-primary-pressed);
+    outline-offset: 2px;
+}
+
+/* Узкие экраны: карточка занимает доступную ширину */
+@media (max-width: 480px) {
+    .auth {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 32px 24px;
+        gap: 24px;
+    }
+
+    .auth-form {
+        gap: 24px;
+    }
+}
