@@ -34,11 +34,14 @@
     const categories = dataEl ? JSON.parse(dataEl.textContent) : [];
 
     let state = {
-        view: 'favorites',        // favorites | apps
+        view: 'favorites',        // favorites | apps | app
         sidebarCollapsed: false,
         openSections: {},         // catId -> true (раскрытые карточки «Избранного»)
         stars: {},                // catId -> { starred: bool, apps: { idx: bool } }
     };
+
+    // Адрес страницы приложения для ссылок из «Избранного»
+    const APP_URL = document.body.dataset.appUrl || '/app';
 
     try {
         const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
@@ -136,8 +139,10 @@
             .map(({ entry }) => entry);
     };
 
+    const appLink = (name) => `${APP_URL}?app=${encodeURIComponent(name)}`;
+
     const favLinkCard = ({ name }) => `
-        <a href="#" class="fav-card" rel="noopener">
+        <a href="${appLink(name)}" class="fav-card">
             <span class="fav-card__head">
                 <span class="fav-card__title">${escapeHtml(name)}</span>
                 <span class="fav-card__icon">${ICONS.externalLink}</span>
@@ -148,7 +153,7 @@
         const open = Boolean(state.openSections[catId]);
         const body = items.length
             ? items.map((item) => `
-                <a href="#" class="fav-list-item">
+                <a href="${appLink(item)}" class="fav-list-item">
                     <span class="fav-list-item__point">${ICONS.point}</span>
                     <span class="fav-list-item__label">${escapeHtml(item)}</span>
                 </a>`).join('')
@@ -202,13 +207,10 @@
         }
 
         list.innerHTML = entries.map(({ name }) => `
-            <a href="#favorites" class="pinned-item" data-menu-item data-view-link="favorites">
+            <a href="${appLink(name)}" class="pinned-item" data-menu-item>
                 <span class="pinned-item__star">${ICONS.starFilled}</span>
                 <span class="pinned-item__label">${escapeHtml(name)}</span>
             </a>`).join('');
-
-        // новым ссылкам нужен обработчик перехода на «Избранное»
-        list.querySelectorAll('[data-view-link]').forEach(bindViewLink);
     };
 
     /* ------------------------------------------------------------
@@ -341,10 +343,69 @@
     });
 
     /* ------------------------------------------------------------
+       Меню пользователя (аватар и ФИО в шапке)
+       Макет «Макет №1 — меню пользователя открыто (клик)»
+       ------------------------------------------------------------ */
+
+    const userMenu = document.querySelector('[data-user-menu]');
+    if (userMenu) {
+        const toggle = userMenu.querySelector('[data-user-toggle]');
+        const popover = userMenu.querySelector('[data-user-popover]');
+
+        const setMenu = (open) => {
+            popover.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+            userMenu.classList.toggle('user--open', open);
+        };
+
+        toggle.addEventListener('click', (event) => {
+            event.stopPropagation();
+            setMenu(popover.hidden);
+        });
+
+        // закрытие по клику мимо меню и по Esc
+        document.addEventListener('click', (event) => {
+            if (!popover.hidden && !userMenu.contains(event.target)) { setMenu(false); }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !popover.hidden) {
+                setMenu(false);
+                toggle.focus();
+            }
+        });
+
+        // Выход: сбрасываем состояние сессии и уходим на страницу входа
+        userMenu.querySelector('[data-logout]')?.addEventListener('click', (event) => {
+            const target = event.currentTarget.dataset.logout;
+            try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* no-op */ }
+            window.location.href = target;
+        });
+    }
+
+    /* ------------------------------------------------------------
+       Раздел с приложением: подставляем название из адреса
+       (?app=Magic%20Desk — ссылки из каталога и «Избранного»)
+       ------------------------------------------------------------ */
+
+    const appTitle = document.querySelector('[data-app-title]');
+    if (appTitle) {
+        const name = new URLSearchParams(location.search).get('app');
+        if (name) { appTitle.textContent = name; }
+    }
+
+    /* ------------------------------------------------------------
        Инициализация
        ------------------------------------------------------------ */
 
-    if (['#apps', '#favorites'].includes(location.hash)) {
+    // Страница приложения открывается на своём разделе со скрытым сайдбаром
+    // независимо от сохранённого состояния (data-force-initial на <body>).
+    const { initialView, initialSidebar, forceInitial } = document.body.dataset;
+    if (forceInitial !== undefined) {
+        state.view = initialView || 'favorites';
+        state.sidebarCollapsed = initialSidebar === 'collapsed';
+    }
+
+    if (['#apps', '#favorites', '#app'].includes(location.hash)) {
         state.view = location.hash.slice(1);
     }
 

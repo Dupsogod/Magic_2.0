@@ -547,6 +547,7 @@ body.sidebar-collapsed .sidebar {
     justify-content: space-between;
     padding: 0 32px 0 16px;
     z-index: 10;
+    position: relative; /* якорь для выпадающего меню пользователя */
 }
 
 /* Левая часть шапки — видна только при свёрнутом сайдбаре
@@ -1156,5 +1157,218 @@ body.sidebar-collapsed .header-search {
 
     .auth-form {
         gap: 24px;
+    }
+}
+
+/* ============================================================
+   Блок пользователя в шапке и меню выхода
+   Макет: «Макет №1 — меню пользователя открыто (клик)» (2066:1461),
+   меню — инстанс 2066:1551 (137×54, под шапкой у правого края).
+   ============================================================ */
+
+.user {
+    flex-shrink: 0;
+}
+
+.user__btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.user__btn:hover,
+.user--open .user__btn {
+    background: var(--color-tertiary-bg);
+}
+
+/* Аватар: в макете фотография. Здесь плашка с инициалами —
+   замените на <img> той же геометрии, когда появится источник фото. */
+.user__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    user-select: none;
+}
+
+.user__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user__name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 32px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-secondary-100);
+    white-space: nowrap;
+}
+
+/* Выпадающее меню.
+   Привязано к шапке, а не к кнопке: в макете оно стоит на 8 px ниже шапки
+   и на 32 px от правого края (инстанс 2066:1551 — x=992, y=73 при шапке 65). */
+.user__menu {
+    position: absolute;
+    top: calc(var(--header-height) + 8px);
+    right: 32px;
+    z-index: 30;
+    min-width: 137px;
+    padding: 8px;
+    background: var(--color-surface);
+    border-radius: var(--radius-m);
+
+    /* Рамка нарисована inset-тенью, а не border: в Figma рамка не влияет
+       на размеры, и с border: 1px меню было бы 56 px вместо 54 из макета. */
+    box-shadow: 0 8px 12px rgba(56, 62, 73, 0.12),
+                inset 0 0 0 1px var(--color-divider);
+}
+
+.user__menu[hidden] {
+    display: none;
+}
+
+.user__menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-s);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 14px;
+    /* 18 px — как в макете: строка задаёт высоту пункта (10 + 18 + 10 = 38),
+       вместе с отступами меню это даёт ровно 54 px */
+    line-height: 18px;
+    color: var(--color-secondary-100);
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.user__menu-item:hover {
+    background: var(--color-field-bg);
+}
+
+.user__menu-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.user__menu-icon {
+    display: flex;
+    flex-shrink: 0;
+    /* иконка 20 px выше строки (18 px) — прижимаем, чтобы не растягивать пункт */
+    margin-block: -1px;
+}
+
+/* На узких экранах оставляем только аватар */
+@media (max-width: 900px) {
+    .user__name {
+        display: none;
+    }
+}
+
+/* ============================================================
+   Раздел с самим приложением (третий «таб»)
+
+   В макете экран приложения не нарисован — это заглушка в цветах
+   палитры с готовым контейнером [data-app-slot] под встраивание
+   интерфейса приложения (серверной разметкой или через iframe).
+   ============================================================ */
+
+.page--app {
+    padding: 24px 44px 44px;
+    min-height: 100%;
+}
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 100%;
+}
+
+.app-shell__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--color-secondary-100);
+}
+
+.app-shell__slot {
+    flex: 1 1 auto;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    border: 1px dashed var(--color-secondary-30);
+    border-radius: var(--radius-m);
+    background: var(--color-bg-muted);
+}
+
+/* Когда внутрь подставят приложение, рамка-заглушка не нужна */
+.app-shell__slot:not(:has(.app-shell__hint)) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.app-shell__slot > iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius-m);
+}
+
+.app-shell__hint {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--color-secondary-70);
+}
+
+.app-shell__hint-note {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-secondary-60);
+}
+
+@media (max-width: 768px) {
+    .page--app {
+        padding: 20px;
     }
 }
