@@ -43,6 +43,12 @@
     // Адрес страницы приложения для ссылок из «Избранного»
     const APP_URL = document.body.dataset.appUrl || '/app';
 
+    // Раздел, которому «принадлежит» страница. На странице приложения это
+    // 'app': просмотр разделов через сайдбар считается временным, и когда
+    // сайдбар сворачивают, открытое приложение возвращается на место.
+    // На странице навигации такого раздела нет — поведение прежнее.
+    const BASE_VIEW = document.body.dataset.initialView === 'app' ? 'app' : null;
+
     try {
         const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
         if (saved) { state = { ...state, ...saved }; }
@@ -256,6 +262,16 @@
     document.querySelectorAll('[data-sidebar-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
             state.sidebarCollapsed = !state.sidebarCollapsed;
+
+            // Сворачивая сайдбар на странице приложения, возвращаем само
+            // приложение: разделы, которые открывали через меню, были
+            // временными. Пример: открыт «Репортер» → бургер → «Избранное»
+            // → бургер → снова «Репортер».
+            if (state.sidebarCollapsed && BASE_VIEW && state.view !== BASE_VIEW) {
+                state.view = BASE_VIEW;
+                applyView();
+            }
+
             applySidebar();
             persist();
         });
