@@ -100,6 +100,19 @@ ul {
     list-style: none;
 }
 
+/* Атрибут hidden должен побеждать display у классов
+   (.fav-card, .pinned-item и прочие — flex-элементы) */
+[hidden] {
+    display: none !important;
+}
+
+/* Пункт меню, отфильтрованный строкой поиска.
+   Отдельный класс, чтобы не спорить с атрибутом hidden,
+   которым управляется видимость «Избранного». */
+.is-filtered-out {
+    display: none !important;
+}
+
 .icon {
     display: block;
     flex-shrink: 0;
@@ -518,12 +531,17 @@ body.sidebar-collapsed .sidebar {
 }
 
 .pinned__empty {
+    display: none;
     margin: 0;
     padding: 4px 8px;
     font-family: var(--font-body);
     font-size: 13px;
     line-height: 18px;
     color: var(--color-placeholder);
+}
+
+[data-pinned-list]:not(:has(.pinned-item:not([hidden]))) .pinned__empty {
+    display: block;
 }
 
 /* Нижний блок сайдбара */
@@ -687,19 +705,20 @@ body.sidebar-collapsed .header-search {
    Экран «Избранное»: карточки
    ============================================================ */
 
+/* Две колонки многоколоночной вёрсткой, а не флексом: сервер отдаёт
+   карточки плоским списком в нужном порядке, а колонки раскладываются
+   сами — и корректно перестраиваются, когда карточки скрывают
+   и показывают звёздами. Порядок заполнения — сверху вниз по колонкам,
+   как в макете. */
 .fav-grid {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    columns: 2;
+    column-gap: 16px;
     padding: 0 6px;
 }
 
-.fav-grid__col {
-    flex: 1 1 0;
-    min-width: 1px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+.fav-grid > .fav-card {
+    break-inside: avoid;
+    margin-bottom: 16px;
 }
 
 .fav-card {
@@ -787,9 +806,12 @@ body.sidebar-collapsed .header-search {
     color: var(--color-primary);
 }
 
-/* Подсказки при пустом избранном */
+/* Подсказки при пустом избранном.
+   Показываются через :has() — когда ни одной видимой карточки или пункта
+   не осталось. JS в этом не участвует. */
 .fav-card__empty,
 .fav-empty {
+    display: none;
     margin: 0;
     font-family: var(--font-body);
     font-size: 14px;
@@ -797,7 +819,13 @@ body.sidebar-collapsed .header-search {
     color: var(--color-secondary-60);
 }
 
-.fav-empty {
+.fav-card__list:not(:has(.fav-list-item:not([hidden]))) .fav-card__empty {
+    display: block;
+}
+
+.fav-grid:not(:has(.fav-card:not([hidden]))) .fav-empty {
+    display: block;
+    column-span: all;
     padding: 8px 6px;
     font-size: 16px;
     line-height: 24px;
@@ -942,7 +970,7 @@ body.sidebar-collapsed .header-search {
 
 @media (max-width: 1024px) {
     .fav-grid {
-        flex-direction: column;
+        columns: 1;
     }
 
     .apps-grid {
