@@ -1,0 +1,505 @@
+/* ============================================================
+   Magic 2.0 — витрина библиотеки компонентов (components.html)
+
+   Только раскладка самой витрины: шапка, оглавление, карточки
+   примеров, блок кода. Стили компонентов — в css/app.css.
+   ============================================================ */
+
+.sb {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-block-size: 100dvh;
+    background: var(--color-bg-muted);
+    font-family: var(--font-ui);
+    color: var(--color-text-primary);
+}
+
+/* ---------- Шапка ---------- */
+.sb-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-24);
+    block-size: var(--header-height);
+    padding-inline: var(--spacing-24) var(--spacing-32);
+    background: var(--color-bg-surface);
+    box-shadow: inset 0 -1px 0 var(--color-border-default);
+}
+
+.sb-header__title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    margin: 0;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-text-secondary);
+
+    &::before {
+        content: '';
+        inline-size: 1px;
+        block-size: 24px;
+        background: var(--color-border-default);
+    }
+}
+
+.sb-header__actions {
+    display: flex;
+    gap: var(--spacing-8);
+    margin-inline-start: auto;
+}
+
+/* ---------- Оглавление ---------- */
+.sb-nav {
+    position: sticky;
+    inset-block-start: var(--header-height);
+    block-size: calc(100dvh - var(--header-height));
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    padding: var(--spacing-16);
+    overflow-y: auto;
+    background: var(--color-bg-surface);
+    box-shadow: inset -1px 0 0 var(--color-border-default);
+}
+
+.sb-nav__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sb-nav__group-title {
+    margin: 0 0 var(--spacing-4);
+    padding-inline: var(--spacing-12);
+    color: var(--color-text-tertiary);
+}
+
+.sb-nav .menu__item {
+    min-block-size: 32px;
+    padding-block: var(--spacing-6);
+    font-size: 13px;
+}
+
+.sb-nav__empty {
+    margin: 0;
+    padding-inline: var(--spacing-12);
+    font-size: 13px;
+    color: var(--color-text-placeholder);
+}
+
+/* ---------- Контент ---------- */
+.sb-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-48);
+    min-inline-size: 0;
+    padding: var(--spacing-40) var(--spacing-40) 96px;
+}
+
+.sb-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    max-inline-size: 880px;
+
+    & p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 22px;
+        color: var(--color-text-secondary);
+    }
+
+    & code {
+        padding: 1px 6px;
+        border-radius: var(--radius-xs);
+        background: var(--color-bg-subtle);
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        color: var(--color-text-primary);
+    }
+}
+
+.sb-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+    scroll-margin-block-start: calc(var(--header-height) + 24px);
+}
+
+.sb-section__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    max-inline-size: 880px;
+
+    & p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 22px;
+        color: var(--color-text-tertiary);
+    }
+}
+
+.sb-section__num {
+    color: var(--color-text-accent);
+}
+
+/* Карточка одного компонента */
+.sb-item {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border-default);
+    scroll-margin-block-start: calc(var(--header-height) + 24px);
+
+    &[hidden] { display: none; }
+}
+
+.sb-item__head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-16);
+    padding: var(--spacing-20) var(--spacing-24) var(--spacing-16);
+}
+
+.sb-item__titles {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    min-inline-size: 0;
+}
+
+.sb-item__desc {
+    margin: 0;
+    max-inline-size: 760px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-tertiary);
+
+    & code {
+        padding: 0 4px;
+        border-radius: var(--radius-xs);
+        background: var(--color-bg-subtle);
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
+}
+
+.sb-item__tools {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--spacing-8);
+}
+
+/* Кнопка «Скопировать вёрстку»: подтверждение после копирования */
+[data-copy].is-copied {
+    --btn-bg: var(--color-status-success-bg);
+    --btn-fg: var(--color-status-success-text);
+    --btn-border: transparent;
+}
+
+.sb-preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+    margin: 0 var(--spacing-24);
+    padding: var(--spacing-24);
+    border-radius: var(--radius-md);
+    background:
+        radial-gradient(circle, var(--color-border-default) 1px, transparent 1px) 0 0 / 16px 16px,
+        var(--color-bg-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border-default);
+    overflow-x: auto;
+}
+
+.sb-preview--plain {
+    background: var(--color-bg-surface);
+}
+
+.sb-preview--muted {
+    background: var(--color-bg-muted);
+}
+
+/* Раскладка примеров внутри превью (в копируемую вёрстку не попадает) */
+.sb-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-16) var(--spacing-24);
+}
+
+.sb-row--top { align-items: flex-start; }
+.sb-row--tight { gap: var(--spacing-12); }
+
+.sb-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-12);
+}
+
+.sb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: var(--spacing-24);
+    align-items: start;
+}
+
+.sb-grid--wide {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
+.sb-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    min-inline-size: 0;
+}
+
+.sb-caption {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-placeholder);
+}
+
+/* Блок кода */
+.sb-code {
+    margin: var(--spacing-16) var(--spacing-24) var(--spacing-20);
+
+    & > summary {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-6);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 20px;
+        color: var(--color-text-tertiary);
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker { display: none; }
+        &:hover { color: var(--color-text-accent); }
+
+        & .icon { transition: rotate var(--transition-fast); }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-border-focus);
+            outline-offset: 2px;
+            border-radius: var(--radius-xs);
+        }
+    }
+
+    &[open] > summary .icon { rotate: 180deg; }
+
+    & pre {
+        max-block-size: 480px;
+        margin: var(--spacing-12) 0 0;
+        padding: var(--spacing-16) var(--spacing-20);
+        overflow: auto;
+        border-radius: var(--radius-md);
+        background: #1F272E;
+        color: #E3E7EB;
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        line-height: 1.6;
+        tab-size: 4;
+    }
+}
+
+/* Подсветка синтаксиса (её делает showcase.js) */
+.tok-tag { color: #FF6FAE; }
+.tok-attr { color: #9CC3FF; }
+.tok-val { color: #9FE3BC; }
+.tok-com { color: #6A8398; font-style: italic; }
+
+/* Образцы цветов */
+.sb-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--spacing-16);
+}
+
+.sb-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    cursor: copy;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-border-focus);
+        outline-offset: 4px;
+        border-radius: var(--radius-md);
+    }
+}
+
+.sb-swatch__chip {
+    block-size: 56px;
+    margin-block-end: var(--spacing-4);
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 0 0 1px rgb(27 34 41 / 0.08);
+}
+
+.sb-swatch__name {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--color-text-primary);
+}
+
+.sb-swatch__hex {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-text-tertiary);
+}
+
+/* Шкала типографики */
+.sb-type {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: baseline;
+    gap: var(--spacing-16) var(--spacing-24);
+
+    & dt {
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+    }
+
+    & dd { margin: 0; }
+}
+
+/* Тени */
+.sb-effects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--spacing-24);
+}
+
+.sb-effect {
+    display: grid;
+    place-items: center;
+    block-size: 96px;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-surface);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Иконки */
+.sb-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: var(--spacing-8);
+}
+
+.sb-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-8);
+    padding: var(--spacing-12) var(--spacing-4);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--color-icon-strong);
+    font-size: 11px;
+    line-height: 16px;
+    cursor: copy;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+
+    & span { color: var(--color-text-tertiary); }
+
+    &:hover {
+        background: var(--color-bg-accent-subtle);
+        color: var(--color-icon-accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-border-focus);
+        outline-offset: -2px;
+    }
+}
+
+/* Пример «окно поверх страницы» */
+.sb-overlay-demo {
+    display: grid;
+    place-items: center;
+    min-block-size: 360px;
+    padding: var(--spacing-32);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-overlay);
+}
+
+/* Адаптив витрины */
+@media (max-width: 960px) {
+    .sb {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sb-header {
+        padding-inline: var(--spacing-16);
+    }
+
+    .sb-header__title,
+    .sb-header__actions .btn--ghost {
+        display: none;
+    }
+
+    .sb-preview,
+    .sb-code {
+        margin-inline: var(--spacing-16);
+    }
+
+    .sb-preview {
+        padding: var(--spacing-16);
+    }
+
+    .sb-item__head {
+        padding-inline: var(--spacing-16);
+    }
+
+    .sb-type {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-4);
+
+        & dd { margin-block-end: var(--spacing-12); }
+    }
+
+    .sb-nav {
+        display: none;
+    }
+
+    .sb-main {
+        padding: var(--spacing-24) var(--spacing-16) 64px;
+    }
+
+    .sb-item__head {
+        flex-direction: column;
+    }
+}
+
+/* Ширина примеров задаётся витриной, а не в копируемой разметке:
+   в своём интерфейсе компоненты занимают ширину контейнера. */
+.sb-preview :is([data-datepicker], .sb-row > .menu:not([popover])) { inline-size: 240px; }
+.sb-row > .search { inline-size: 280px; }
+.sb-row > .number { inline-size: 200px; }
+.sb-row > .sidebar-nav:first-child { inline-size: 248px; }
+.sb-preview > .card:not(.card--link) { max-inline-size: 520px; }

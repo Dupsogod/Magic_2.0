@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<!--
+  Magic 2.0 — библиотека компонентов (Figma: файл Magic, страница «Компоненты»).
+  Открывается двойным кликом: сервер и сборщики не нужны.
+
+  Компоненты:  css/app.css  (стили)  +  js/components.js  (поведение)
+  Витрина:     css/showcase.css  +  js/showcase.js  (только эта страница)
+-->
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Компоненты — Magic 2.0</title>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/showcase.css">
+
+    <script src="js/showcase.js" defer></script>
+    <script src="js/components.js" defer></script>
+</head>
+<body>
+<!-- SVG-спрайт иконок: вставляется один раз в начало <body> -->
+<div id="icon-sprite" data-snippet hidden>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-chevrons-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-more-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-star-filled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+</svg>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
+<a class="visually-hidden" href="#main">Перейти к содержимому</a>
+
+<div class="sb">
+    <header class="sb-header">
+        <a href="index.html" class="logo-text" aria-label="Magic — на главную">Mag<span class="logo-text__i">i<span class="logo-text__dot"></span></span>c</a>
+        <p class="sb-header__title">Библиотека компонентов</p>
+        <div class="sb-header__actions">
+            <a class="btn btn--ghost btn--s" href="index.html">Портал</a>
+            <a class="btn btn--ghost btn--s" href="login.html">Экран входа</a>
+            <a class="btn btn--secondary btn--s" href="builder.html"><svg class="icon icon--16" aria-hidden="true"><use href="#i-grid"></use></svg>Конструктор страниц</a>
+            <a class="btn btn--outline btn--s" href="https://www.figma.com/design/fuukFQmR8qBqlOjNAhbGEv/Magic?node-id=2100-1386" target="_blank" rel="noopener"><svg class="icon icon--16" aria-hidden="true"><use href="#i-external-link"></use></svg>Макет в Figma</a>
+        </div>
+    </header>
+
+    <nav class="sb-nav" aria-label="Компоненты">
+        <div class="field search" data-search>
+            <div class="field__control">
+                <svg class="icon icon--20" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input class="field__input" type="search" placeholder="Найти компонент" aria-label="Найти компонент" data-nav-filter>
+                <button type="button" class="field__action" data-clear aria-label="Очистить"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            </div>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">01 · Основы</p>
+            <a class="menu__item" href="#colors">Цвета</a>
+            <a class="menu__item" href="#typography">Типографика</a>
+            <a class="menu__item" href="#effects">Тени и фокус</a>
+            <a class="menu__item" href="#icons">Иконки</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">02 · Кнопки</p>
+            <a class="menu__item" href="#button">Button</a>
+            <a class="menu__item" href="#icon-button">Icon button</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">03 · Формы: поля ввода</p>
+            <a class="menu__item" href="#input">Input</a>
+            <a class="menu__item" href="#input-inline">Input · подпись слева</a>
+            <a class="menu__item" href="#textarea">Textarea</a>
+            <a class="menu__item" href="#select">Select</a>
+            <a class="menu__item" href="#menu">Menu item / Dropdown menu</a>
+            <a class="menu__item" href="#search">Search</a>
+            <a class="menu__item" href="#number-input">Number input</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">04 · Формы: выбор, загрузка, даты</p>
+            <a class="menu__item" href="#checkbox">Checkbox</a>
+            <a class="menu__item" href="#radio">Radio</a>
+            <a class="menu__item" href="#switch">Switch</a>
+            <a class="menu__item" href="#slider">Slider</a>
+            <a class="menu__item" href="#tag">Tag</a>
+            <a class="menu__item" href="#multiselect">Multiselect</a>
+            <a class="menu__item" href="#file-upload">File upload</a>
+            <a class="menu__item" href="#date-picker">Date picker</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">05 · Индикаторы и статусы</p>
+            <a class="menu__item" href="#badge">Badge</a>
+            <a class="menu__item" href="#avatar">Avatar / User chip</a>
+            <a class="menu__item" href="#progress">Progress</a>
+            <a class="menu__item" href="#spinner">Spinner</a>
+            <a class="menu__item" href="#skeleton">Skeleton</a>
+            <a class="menu__item" href="#tooltip">Tooltip</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">06 · Навигация</p>
+            <a class="menu__item" href="#nav-item">Nav item</a>
+            <a class="menu__item" href="#tabs">Tabs</a>
+            <a class="menu__item" href="#segmented">Segmented control</a>
+            <a class="menu__item" href="#breadcrumbs">Breadcrumbs</a>
+            <a class="menu__item" href="#pagination">Pagination</a>
+            <a class="menu__item" href="#stepper">Stepper</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">07 · Таблицы</p>
+            <a class="menu__item" href="#data-table">Table toolbar + Data table</a>
+        </div>
+        <div class="sb-nav__group">
+            <p class="sb-nav__group-title text-overline">08 · Обратная связь и контейнеры</p>
+            <a class="menu__item" href="#alert">Alert</a>
+            <a class="menu__item" href="#toast">Toast</a>
+            <a class="menu__item" href="#card">Card</a>
+            <a class="menu__item" href="#accordion">Accordion item</a>
+            <a class="menu__item" href="#empty-state">Empty state</a>
+            <a class="menu__item" href="#modal">Modal</a>
+        </div>
+        <p class="sb-nav__empty" hidden>Ничего не найдено</p>
+    </nav>
+
+    <main class="sb-main" id="main">
+        <div class="sb-intro">
+            <h1 class="text-h1">Компоненты Magic 2.0</h1>
+            <p>36 компонентов из Figma (страница «Компоненты», разделы 01–08), свёрстанных на HTML, CSS и JS без фреймворков и сборщиков. Состояния живые: наведите, нажмите, пройдитесь клавиатурой. Кнопка <b>«Скопировать вёрстку»</b> у каждого компонента копирует чистую разметку — без обёрток этой витрины.</p>
+            <p>Компоненты используют те же токены, что портал и экран входа: стили добавлены в <code>css/app.css</code>, поведение — в <code>js/components.js</code>. Иконки берутся из SVG-спрайта (раздел «Иконки»). Значения <code>id</code> в скопированной разметке сделайте уникальными на своей странице.</p>
+            <div class="sb-row sb-row--tight">
+                <button type="button" class="btn btn--primary" data-copy="setup-src"><svg class="icon icon--20" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать подключение</span></button>
+                <button type="button" class="btn btn--secondary" data-copy="icon-sprite"><svg class="icon icon--20" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать спрайт иконок</span></button>
+            </div>
+            <textarea id="setup-src" hidden readonly>
+<!-- В <head> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/components.js" defer></script>
+
+<!-- В начале <body>: SVG-спрайт иконок (кнопка «Скопировать спрайт иконок») -->
+</textarea>
+        </div>
+
+<section class="sb-section" id="s-foundations" aria-labelledby="h-foundations">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">01</p>
+        <h2 class="text-h2" id="h-foundations">Основы</h2>
+        <p>Токены и стили из «Макета №1» и экрана авторизации. Все компоненты используют только эти переменные — сырых значений цвета в стилях нет.</p>
+    </header>
+
+    <article class="sb-item" id="colors">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Цвета</h3>
+                <p class="sb-item__desc">Семантические переменные коллекции «Magic / Color». Имена совпадают с CSS-синтаксисом переменных в Figma. Клик по образцу копирует <code>var(--color-…)</code>.</p>
+            </div>
+        </header>
+        <div class="sb-preview sb-preview--plain">
+        <div class="sb-col">
+            <p class="text-caption" style="color: var(--color-text-tertiary)">Фоны · color/bg</p>
+            <div class="sb-swatches">
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-page)" title="Скопировать var(--color-bg-page)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-page)"></span>
+                <span class="sb-swatch__name">bg-page</span>
+                <span class="sb-swatch__hex">#FFFFFF</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-surface)" title="Скопировать var(--color-bg-surface)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-surface)"></span>
+                <span class="sb-swatch__name">bg-surface</span>
+                <span class="sb-swatch__hex">#FFFFFF</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-muted)" title="Скопировать var(--color-bg-muted)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-muted)"></span>
+                <span class="sb-swatch__name">bg-muted</span>
+                <span class="sb-swatch__hex">#F9FAFB</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-subtle)" title="Скопировать var(--color-bg-subtle)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-subtle)"></span>
+                <span class="sb-swatch__name">bg-subtle</span>
+                <span class="sb-swatch__hex">#F4F6F8</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-hover)" title="Скопировать var(--color-bg-hover)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-hover)"></span>
+                <span class="sb-swatch__name">bg-hover</span>
+                <span class="sb-swatch__hex">#F4F6F8</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-pressed)" title="Скопировать var(--color-bg-pressed)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-pressed)"></span>
+                <span class="sb-swatch__name">bg-pressed</span>
+                <span class="sb-swatch__hex">#E3E7EB</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-disabled)" title="Скопировать var(--color-bg-disabled)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-disabled)"></span>
+                <span class="sb-swatch__name">bg-disabled</span>
+                <span class="sb-swatch__hex">#F4F6F8</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-accent)" title="Скопировать var(--color-bg-accent)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-accent)"></span>
+                <span class="sb-swatch__name">bg-accent</span>
+                <span class="sb-swatch__hex">#FF0078</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-accent-hover)" title="Скопировать var(--color-bg-accent-hover)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-accent-hover)"></span>
+                <span class="sb-swatch__name">bg-accent-hover</span>
+                <span class="sb-swatch__hex">#DD0068</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-accent-pressed)" title="Скопировать var(--color-bg-accent-pressed)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-accent-pressed)"></span>
+                <span class="sb-swatch__name">bg-accent-pressed</span>
+                <span class="sb-swatch__hex">#B80057</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-accent-soft)" title="Скопировать var(--color-bg-accent-soft)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-accent-soft)"></span>
+                <span class="sb-swatch__name">bg-accent-soft</span>
+                <span class="sb-swatch__hex">#FFEBF4</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-accent-subtle)" title="Скопировать var(--color-bg-accent-subtle)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-accent-subtle)"></span>
+                <span class="sb-swatch__name">bg-accent-subtle</span>
+                <span class="sb-swatch__hex">#FFF5FA</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-inverse)" title="Скопировать var(--color-bg-inverse)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-inverse)"></span>
+                <span class="sb-swatch__name">bg-inverse</span>
+                <span class="sb-swatch__hex">#323E48</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-bg-overlay)" title="Скопировать var(--color-bg-overlay)">
+                <span class="sb-swatch__chip" style="background: var(--color-bg-overlay)"></span>
+                <span class="sb-swatch__name">bg-overlay</span>
+                <span class="sb-swatch__hex">#1B2229 · 50 %</span>
+            </button>
+            </div>
+        </div>
+        <div class="sb-col">
+            <p class="text-caption" style="color: var(--color-text-tertiary)">Текст · color/text</p>
+            <div class="sb-swatches">
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-primary)" title="Скопировать var(--color-text-primary)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-primary)"></span>
+                <span class="sb-swatch__name">text-primary</span>
+                <span class="sb-swatch__hex">#323E48</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-secondary)" title="Скопировать var(--color-text-secondary)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-secondary)"></span>
+                <span class="sb-swatch__name">text-secondary</span>
+                <span class="sb-swatch__hex">#4E6170</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-tertiary)" title="Скопировать var(--color-text-tertiary)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-tertiary)"></span>
+                <span class="sb-swatch__name">text-tertiary</span>
+                <span class="sb-swatch__hex">#6A8398</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-placeholder)" title="Скопировать var(--color-text-placeholder)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-placeholder)"></span>
+                <span class="sb-swatch__name">text-placeholder</span>
+                <span class="sb-swatch__hex">#94A6B5</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-disabled)" title="Скопировать var(--color-text-disabled)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-disabled)"></span>
+                <span class="sb-swatch__name">text-disabled</span>
+                <span class="sb-swatch__hex">#BBC6CF</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-on-accent)" title="Скопировать var(--color-text-on-accent)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-on-accent)"></span>
+                <span class="sb-swatch__name">text-on-accent</span>
+                <span class="sb-swatch__hex">#FFFFFF</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-accent)" title="Скопировать var(--color-text-accent)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-accent)"></span>
+                <span class="sb-swatch__name">text-accent</span>
+                <span class="sb-swatch__hex">#FF0078</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-text-inverse)" title="Скопировать var(--color-text-inverse)">
+                <span class="sb-swatch__chip" style="background: var(--color-text-inverse)"></span>
+                <span class="sb-swatch__name">text-inverse</span>
+                <span class="sb-swatch__hex">#FFFFFF</span>
+            </button>
+            </div>
+        </div>
+        <div class="sb-col">
+            <p class="text-caption" style="color: var(--color-text-tertiary)">Рамки · color/border</p>
+            <div class="sb-swatches">
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-border-default)" title="Скопировать var(--color-border-default)">
+                <span class="sb-swatch__chip" style="background: var(--color-border-default)"></span>
+                <span class="sb-swatch__name">border-default</span>
+                <span class="sb-swatch__hex">#E3E7EB</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-border-strong)" title="Скопировать var(--color-border-strong)">
+                <span class="sb-swatch__chip" style="background: var(--color-border-strong)"></span>
+                <span class="sb-swatch__name">border-strong</span>
+                <span class="sb-swatch__hex">#CFD7DD</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-border-hover)" title="Скопировать var(--color-border-hover)">
+                <span class="sb-swatch__chip" style="background: var(--color-border-hover)"></span>
+                <span class="sb-swatch__name">border-hover</span>
+                <span class="sb-swatch__hex">#BBC6CF</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-border-focus)" title="Скопировать var(--color-border-focus)">
+                <span class="sb-swatch__chip" style="background: var(--color-border-focus)"></span>
+                <span class="sb-swatch__name">border-focus</span>
+                <span class="sb-swatch__hex">#FF0078</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-border-accent)" title="Скопировать var(--color-border-accent)">
+                <span class="sb-swatch__chip" style="background: var(--color-border-accent)"></span>
+                <span class="sb-swatch__name">border-accent</span>
+                <span class="sb-swatch__hex">#FF0078</span>
+            </button>
+            </div>
+        </div>
+        <div class="sb-col">
+            <p class="text-caption" style="color: var(--color-text-tertiary)">Иконки · color/icon</p>
+            <div class="sb-swatches">
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-icon-default)" title="Скопировать var(--color-icon-default)">
+                <span class="sb-swatch__chip" style="background: var(--color-icon-default)"></span>
+                <span class="sb-swatch__name">icon-default</span>
+                <span class="sb-swatch__hex">#6A8398</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-icon-strong)" title="Скопировать var(--color-icon-strong)">
+                <span class="sb-swatch__chip" style="background: var(--color-icon-strong)"></span>
+                <span class="sb-swatch__name">icon-strong</span>
+                <span class="sb-swatch__hex">#323E48</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-icon-accent)" title="Скопировать var(--color-icon-accent)">
+                <span class="sb-swatch__chip" style="background: var(--color-icon-accent)"></span>
+                <span class="sb-swatch__name">icon-accent</span>
+                <span class="sb-swatch__hex">#FF0078</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-icon-disabled)" title="Скопировать var(--color-icon-disabled)">
+                <span class="sb-swatch__chip" style="background: var(--color-icon-disabled)"></span>
+                <span class="sb-swatch__name">icon-disabled</span>
+                <span class="sb-swatch__hex">#BBC6CF</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-icon-on-accent)" title="Скопировать var(--color-icon-on-accent)">
+                <span class="sb-swatch__chip" style="background: var(--color-icon-on-accent)"></span>
+                <span class="sb-swatch__name">icon-on-accent</span>
+                <span class="sb-swatch__hex">#FFFFFF</span>
+            </button>
+            </div>
+        </div>
+        <div class="sb-col">
+            <p class="text-caption" style="color: var(--color-text-tertiary)">Статусы · color/status</p>
+            <div class="sb-swatches">
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-success-bg)" title="Скопировать var(--color-status-success-bg)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-success-bg)"></span>
+                <span class="sb-swatch__name">status-success-bg</span>
+                <span class="sb-swatch__hex">#E7F6EE</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-success-solid)" title="Скопировать var(--color-status-success-solid)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-success-solid)"></span>
+                <span class="sb-swatch__name">status-success-solid</span>
+                <span class="sb-swatch__hex">#1AA36F</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-success-text)" title="Скопировать var(--color-status-success-text)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-success-text)"></span>
+                <span class="sb-swatch__name">status-success-text</span>
+                <span class="sb-swatch__hex">#0F7A51</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-warning-bg)" title="Скопировать var(--color-status-warning-bg)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-warning-bg)"></span>
+                <span class="sb-swatch__name">status-warning-bg</span>
+                <span class="sb-swatch__hex">#FFF5E1</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-warning-solid)" title="Скопировать var(--color-status-warning-solid)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-warning-solid)"></span>
+                <span class="sb-swatch__name">status-warning-solid</span>
+                <span class="sb-swatch__hex">#F5A524</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-warning-text)" title="Скопировать var(--color-status-warning-text)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-warning-text)"></span>
+                <span class="sb-swatch__name">status-warning-text</span>
+                <span class="sb-swatch__hex">#A86400</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-danger-bg)" title="Скопировать var(--color-status-danger-bg)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-danger-bg)"></span>
+                <span class="sb-swatch__name">status-danger-bg</span>
+                <span class="sb-swatch__hex">#FDECED</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-danger-solid)" title="Скопировать var(--color-status-danger-solid)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-danger-solid)"></span>
+                <span class="sb-swatch__name">status-danger-solid</span>
+                <span class="sb-swatch__hex">#E5343D</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-danger-text)" title="Скопировать var(--color-status-danger-text)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-danger-text)"></span>
+                <span class="sb-swatch__name">status-danger-text</span>
+                <span class="sb-swatch__hex">#B3202A</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-info-bg)" title="Скопировать var(--color-status-info-bg)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-info-bg)"></span>
+                <span class="sb-swatch__name">status-info-bg</span>
+                <span class="sb-swatch__hex">#EAF2FE</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-info-solid)" title="Скопировать var(--color-status-info-solid)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-info-solid)"></span>
+                <span class="sb-swatch__name">status-info-solid</span>
+                <span class="sb-swatch__hex">#2E7CF6</span>
+            </button>
+            <button type="button" class="sb-swatch" data-copy-text="var(--color-status-info-text)" title="Скопировать var(--color-status-info-text)">
+                <span class="sb-swatch__chip" style="background: var(--color-status-info-text)"></span>
+                <span class="sb-swatch__name">status-info-text</span>
+                <span class="sb-swatch__hex">#1B59BE</span>
+            </button>
+            </div>
+        </div>
+        </div>
+        <div style="block-size: 24px"></div>
+    </article>
+
+    <article class="sb-item" id="typography">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Типографика</h3>
+                <p class="sb-item__desc">Текстовые стили библиотеки — утилиты <code>.text-*</code>. Гарнитура Mont заменена на Montserrat: подключите файлы Mont в <code>@font-face</code>, и стили переключатся сами.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy="type-src"><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview sb-preview--plain">
+            <dl class="sb-type">
+            <dt>.text-h1<br>Heading/H1 · 32/40 SemiBold</dt><dd><p class="text-h1">Приложения и доступы Magic</p></dd>
+            <dt>.text-h2<br>Heading/H2 · 24/32 SemiBold</dt><dd><p class="text-h2">Приложения и доступы Magic</p></dd>
+            <dt>.text-h3<br>Heading/H3 · 20/28 SemiBold</dt><dd><p class="text-h3">Приложения и доступы Magic</p></dd>
+            <dt>.text-h4<br>Heading/H4 · 18/24 SemiBold</dt><dd><p class="text-h4">Приложения и доступы Magic</p></dd>
+            <dt>.text-h5<br>Heading/H5 · 16/24 SemiBold</dt><dd><p class="text-h5">Приложения и доступы Magic</p></dd>
+            <dt>.text-body-l<br>Body/L · 16/24 Regular</dt><dd><p class="text-body-l">Приложения и доступы Magic</p></dd>
+            <dt>.text-body-m<br>Body/M · 14/20 Regular</dt><dd><p class="text-body-m">Приложения и доступы Magic</p></dd>
+            <dt>.text-body-s<br>Body/S · 12/16 Regular</dt><dd><p class="text-body-s">Приложения и доступы Magic</p></dd>
+            <dt>.text-caption<br>Caption/Label · 12/15 Medium</dt><dd><p class="text-caption">Приложения и доступы Magic</p></dd>
+            <dt>.text-overline<br>Caption/Overline · 11/16 SemiBold</dt><dd><p class="text-overline">Приложения и доступы Magic</p></dd>
+            </dl>
+        </div>
+        <script type="text/plain" id="type-src">
+<h1 class="text-h1">Заголовок H1</h1>
+<h2 class="text-h2">Заголовок H2</h2>
+<h3 class="text-h3">Заголовок H3</h3>
+<h4 class="text-h4">Заголовок H4</h4>
+<h5 class="text-h5">Заголовок H5</h5>
+<p class="text-body-l">Body L — основной текст 16/24</p>
+<p class="text-body-m">Body M — текст интерфейса 14/20</p>
+<p class="text-body-s">Body S — вторичный текст 12/16</p>
+<span class="text-caption">Caption — подписи полей</span>
+<span class="text-overline">Overline</span>
+        </script>
+        <div style="block-size: 24px"></div>
+    </article>
+
+    <article class="sb-item" id="effects">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Тени и фокус</h3>
+                <p class="sb-item__desc">Эффект-стили: <code>--shadow-layer</code> (Shadow/Card) — карточки «Избранного», <code>--shadow-popover</code> — выпадающие панели, <code>--shadow-modal</code> — диалоги, <code>--ring-accent</code> / <code>--ring-danger</code> — кольца фокуса и ошибки.</p>
+            </div>
+        </header>
+        <div class="sb-preview sb-preview--muted">
+            <div class="sb-effects">
+                <button type="button" class="sb-effect" style="box-shadow: var(--shadow-layer); border: 0; cursor: copy" data-copy-text="var(--shadow-layer)">Shadow/Card</button>
+                <button type="button" class="sb-effect" style="box-shadow: var(--shadow-popover); border: 0; cursor: copy" data-copy-text="var(--shadow-popover)">Shadow/Popover</button>
+                <button type="button" class="sb-effect" style="box-shadow: var(--shadow-modal); border: 0; cursor: copy" data-copy-text="var(--shadow-modal)">Shadow/Modal</button>
+                <button type="button" class="sb-effect" style="box-shadow: inset 0 0 0 1.5px var(--color-border-focus), var(--ring-accent); border: 0; cursor: copy" data-copy-text="var(--ring-accent)">Focus/Accent</button>
+                <button type="button" class="sb-effect" style="box-shadow: inset 0 0 0 1.5px var(--color-status-danger-solid), var(--ring-danger); border: 0; cursor: copy" data-copy-text="var(--ring-danger)">Focus/Danger</button>
+            </div>
+        </div>
+        <div style="block-size: 24px"></div>
+    </article>
+
+    <article class="sb-item" id="icons">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Иконки</h3>
+                <p class="sb-item__desc">37 иконок outline 24×24, обводка 2 px, цвет — <code>currentColor</code> (токены <code>color/icon/*</code>). Хранятся в SVG-спрайте: вставьте его один раз в начало <code>&lt;body&gt;</code>, дальше — <code>&lt;svg class="icon icon--24"&gt;&lt;use href="#i-search"&gt;&lt;/use&gt;&lt;/svg&gt;</code>. Клик по иконке копирует её разметку.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy="icon-sprite"><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать спрайт</span></button>
+            </div>
+        </header>
+        <div class="sb-preview sb-preview--plain">
+            <div class="sb-icons">
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-alert-triangle"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-alert-triangle"></use></svg><span>alert-triangle</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-arrow-down"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-arrow-down"></use></svg><span>arrow-down</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-arrow-up"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-arrow-up"></use></svg><span>arrow-up</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-calendar"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-calendar"></use></svg><span>calendar</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-check"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-check"></use></svg><span>check</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-check-circle"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-check-circle"></use></svg><span>check-circle</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-chevron-down"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-chevron-down"></use></svg><span>chevron-down</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-chevron-left"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>chevron-left</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-chevron-right"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>chevron-right</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-chevron-up"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-chevron-up"></use></svg><span>chevron-up</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-chevrons-up-down"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-chevrons-up-down"></use></svg><span>chevrons-up-down</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-clock"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-clock"></use></svg><span>clock</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-download"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-download"></use></svg><span>download</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-edit"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-edit"></use></svg><span>edit</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-external-link"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-external-link"></use></svg><span>external-link</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-eye"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-eye"></use></svg><span>eye</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-eye-off"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-eye-off"></use></svg><span>eye-off</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-file"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-file"></use></svg><span>file</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-filter"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-filter"></use></svg><span>filter</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-grid"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg><span>grid</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-headphones"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-headphones"></use></svg><span>headphones</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-home"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-home"></use></svg><span>home</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-info"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-info"></use></svg><span>info</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-lock"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-lock"></use></svg><span>lock</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-menu"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-menu"></use></svg><span>menu</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-minus"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-minus"></use></svg><span>minus</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-more-horizontal"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-more-horizontal"></use></svg><span>more-horizontal</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-plus"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-plus"></use></svg><span>plus</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-search"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-search"></use></svg><span>search</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-settings"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg><span>settings</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-star"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-star"></use></svg><span>star</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-star-filled"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-star-filled"></use></svg><span>star-filled</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-trash"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-trash"></use></svg><span>trash</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-upload"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-upload"></use></svg><span>upload</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-user"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-user"></use></svg><span>user</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-x"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-x"></use></svg><span>x</span></button>
+            <button type="button" class="sb-icon" data-copy-text='&lt;svg class="icon icon--24" aria-hidden="true"&gt;&lt;use href="#i-x-circle"&gt;&lt;/use&gt;&lt;/svg&gt;' title="Скопировать разметку иконки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-x-circle"></use></svg><span>x-circle</span></button>
+            </div>
+        </div>
+        <div style="block-size: 24px"></div>
+    </article>
+</section>
+
+<section class="sb-section" id="s-buttons" aria-labelledby="h-buttons">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">02</p>
+        <h2 class="text-h2" id="h-buttons">Кнопки</h2>
+        <p>Аналог <code>.btn</code> в Bootstrap. Основная — акцентная #FF0078, наведение и нажатие — затемнение. Размеры L 48 / M 40 / S 32. Состояния hover и pressed — живые: наведите и нажмите.</p>
+    </header>
+
+    <article class="sb-item" id="button">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Button</h3>
+                <p class="sb-item__desc"><code>.btn</code> + вариант (<code>--primary</code>, <code>--secondary</code>, <code>--outline</code>, <code>--ghost</code>, <code>--danger</code>, <code>--link</code>) + размер (<code>--l</code>, по умолчанию M, <code>--s</code>). Неактивная — атрибут <code>disabled</code> (у ссылки — <code>aria-disabled="true"</code>). Primary — одна на экран.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Primary</p>
+                <button type="button" class="btn btn--primary btn--l">Кнопка</button>
+                <button type="button" class="btn btn--primary">Кнопка</button>
+                <button type="button" class="btn btn--primary btn--s">Кнопка</button>
+                <button type="button" class="btn btn--primary" disabled>Кнопка</button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Secondary</p>
+                <button type="button" class="btn btn--secondary btn--l">Кнопка</button>
+                <button type="button" class="btn btn--secondary">Кнопка</button>
+                <button type="button" class="btn btn--secondary btn--s">Кнопка</button>
+                <button type="button" class="btn btn--secondary" disabled>Кнопка</button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Outline</p>
+                <button type="button" class="btn btn--outline btn--l">Кнопка</button>
+                <button type="button" class="btn btn--outline">Кнопка</button>
+                <button type="button" class="btn btn--outline btn--s">Кнопка</button>
+                <button type="button" class="btn btn--outline" disabled>Кнопка</button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Ghost</p>
+                <button type="button" class="btn btn--ghost btn--l">Кнопка</button>
+                <button type="button" class="btn btn--ghost">Кнопка</button>
+                <button type="button" class="btn btn--ghost btn--s">Кнопка</button>
+                <button type="button" class="btn btn--ghost" disabled>Кнопка</button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Danger</p>
+                <button type="button" class="btn btn--danger btn--l">Кнопка</button>
+                <button type="button" class="btn btn--danger">Кнопка</button>
+                <button type="button" class="btn btn--danger btn--s">Кнопка</button>
+                <button type="button" class="btn btn--danger" disabled>Кнопка</button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Link</p>
+                <button type="button" class="btn btn--link btn--l">Кнопка</button>
+                <button type="button" class="btn btn--link">Кнопка</button>
+                <button type="button" class="btn btn--link btn--s">Кнопка</button>
+                <button type="button" class="btn btn--link" disabled>Кнопка</button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">С иконками</p>
+                <button type="button" class="btn btn--primary"><svg class="icon icon--20" aria-hidden="true"><use href="#i-plus"></use></svg>Добавить</button>
+                <button type="button" class="btn btn--outline"><svg class="icon icon--20" aria-hidden="true"><use href="#i-filter"></use></svg>Фильтры</button>
+                <button type="button" class="btn btn--secondary">Далее<svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                <a class="btn btn--link" href="#"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external-link"></use></svg>Открыть</a>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="icon-button">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Icon button</h3>
+                <p class="sb-item__desc">Квадратная кнопка с одной иконкой — бургер, настройки, действия в таблице: <code>.btn.btn--icon</code> + вариант и размер. Обязательно задайте <code>aria-label</code> или подсказку <code>data-tooltip</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Primary</p>
+                <button type="button" class="btn btn--primary btn--icon btn--l" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--primary btn--icon" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--primary btn--icon btn--s" aria-label="Настройки"><svg class="icon icon--16" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--primary btn--icon" aria-label="Настройки" disabled><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Secondary</p>
+                <button type="button" class="btn btn--secondary btn--icon btn--l" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--secondary btn--icon" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--secondary btn--icon btn--s" aria-label="Настройки"><svg class="icon icon--16" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--secondary btn--icon" aria-label="Настройки" disabled><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Outline</p>
+                <button type="button" class="btn btn--outline btn--icon btn--l" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--outline btn--icon" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--outline btn--icon btn--s" aria-label="Настройки"><svg class="icon icon--16" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--outline btn--icon" aria-label="Настройки" disabled><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+            </div>
+            <div class="sb-row">
+                <p class="sb-caption" style="inline-size: 88px">Ghost</p>
+                <button type="button" class="btn btn--ghost btn--icon btn--l" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--ghost btn--icon" aria-label="Настройки"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Настройки"><svg class="icon icon--16" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+                <button type="button" class="btn btn--ghost btn--icon" aria-label="Настройки" disabled><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+<section class="sb-section" id="s-fields" aria-labelledby="h-fields">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">03</p>
+        <h2 class="text-h2" id="h-fields">Формы: поля ввода</h2>
+        <p>Аналог <code>.form-control</code> / <code>.form-select</code> в Bootstrap. Поле — заливка #F4F6F8, радиус 8, подпись Caption/Label #6A8398, плейсхолдер #94A6B5. Фокус — белый фон, розовая рамка 1.5 px и мягкое кольцо; ошибка — красная рамка и текст под полем.</p>
+    </header>
+
+    <article class="sb-item" id="input">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Input</h3>
+                <p class="sb-item__desc">Размер M (40) по умолчанию, <code>.field--l</code> — L (48, как на экране входа). Ошибка — <code>.field--error</code> или нативная проверка: поле телефона с <code>pattern</code> подсветится само после ввода (<code>:user-invalid</code>). Тип поля показывают иконки: пароль — lock + eye, поиск — search.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid">
+                <div class="sb-cell">
+                    <p class="sb-caption">M · Default</p>
+                    <div class="field">
+                        <label class="field__label" for="in-1">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-1" type="text" placeholder="Введите значение">
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">M · Filled</p>
+                    <div class="field">
+                        <label class="field__label" for="in-2">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-2" type="text" placeholder="Введите значение" value="Значение поля">
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">M · Error</p>
+                    <div class="field field--error">
+                        <label class="field__label" for="in-3">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-3" type="text" placeholder="Введите значение" value="Значение поля">
+                        </div>
+                    <p class="field__helper">Подсказка к полю</p>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">M · Disabled</p>
+                    <div class="field">
+                        <label class="field__label" for="in-4">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-4" type="text" placeholder="Введите значение" disabled>
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">L · Default</p>
+                    <div class="field field--l">
+                        <label class="field__label" for="in-5">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-5" type="text" placeholder="Введите значение">
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">L · Filled</p>
+                    <div class="field field--l">
+                        <label class="field__label" for="in-6">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-6" type="text" placeholder="Введите значение" value="Значение поля">
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">L · Error</p>
+                    <div class="field field--l field--error">
+                        <label class="field__label" for="in-7">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-7" type="text" placeholder="Введите значение" value="Значение поля">
+                        </div>
+                    <p class="field__helper">Подсказка к полю</p>
+                    </div>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">L · Disabled</p>
+                    <div class="field field--l">
+                        <label class="field__label" for="in-8">Название поля</label>
+                        <div class="field__control">
+                            <input class="field__input" id="in-8" type="text" placeholder="Введите значение" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sb-grid">
+                <div class="field">
+                    <label class="field__label" for="in-email">Email</label>
+                    <div class="field__control">
+                        <input class="field__input" id="in-email" type="email" value="n.ivanov@magic.ru" autocomplete="email">
+                    </div>
+                    <p class="field__helper">Рабочая почта</p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="in-password">Пароль</label>
+                    <div class="field__control">
+                        <svg class="icon icon--20" aria-hidden="true"><use href="#i-lock"></use></svg>
+                        <input class="field__input" id="in-password" type="password" value="password" autocomplete="current-password">
+                        <button type="button" class="field__reveal" data-reveal aria-pressed="false" aria-label="Показать пароль">
+                            <svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"></use></svg>
+                            <svg class="icon icon-eye-off" aria-hidden="true"><use href="#i-eye-off"></use></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="in-phone">Телефон</label>
+                    <div class="field__control">
+                        <input class="field__input" id="in-phone" type="tel" placeholder="+7 999 123-45-67" pattern="\+7 \d{3} \d{3}-\d{2}-\d{2}" value="+7 999 12" required>
+                    </div>
+                    <p class="field__helper">Введите номер полностью</p>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="input-inline">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Input · подпись слева</h3>
+                <p class="sb-item__desc">Второй вид поля: подпись и поле в одну строку — модификатор <code>.field--inline</code>, разметка та же. Ширина колонки подписи — переменная <code>--field-label-width</code> (160 px по умолчанию): задайте её на контейнере формы, и подписи выровняются. На экранах уже 600 px поле перестраивается в столбик. Работает с Input, Select, Textarea, Number input.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <form class="sb-col" style="--field-label-width: 140px; inline-size: 100%; max-inline-size: 560px; align-items: stretch">
+                <div class="field field--inline">
+                    <label class="field__label" for="inl-name">ФИО</label>
+                    <div class="field__control">
+                        <input class="field__input" id="inl-name" type="text" placeholder="Иванов Иван Иванович" autocomplete="name">
+                    </div>
+                </div>
+                <div class="field field--inline">
+                    <label class="field__label" for="inl-email">Email</label>
+                    <div class="field__control">
+                        <input class="field__input" id="inl-email" type="email" value="n.ivanov@magic.ru" autocomplete="email">
+                    </div>
+                    <p class="field__helper">Рабочая почта</p>
+                </div>
+                <div class="field field--inline field--error">
+                    <label class="field__label" for="inl-phone">Телефон</label>
+                    <div class="field__control">
+                        <input class="field__input" id="inl-phone" type="tel" value="+7 999 12">
+                    </div>
+                    <p class="field__helper">Введите номер полностью</p>
+                </div>
+                <div class="field field--inline">
+                    <label class="field__label" for="inl-comment">Комментарий</label>
+                    <div class="field__control field__control--textarea">
+                        <textarea class="field__input" id="inl-comment" placeholder="Введите комментарий"></textarea>
+                    </div>
+                </div>
+                <div class="field field--inline">
+                    <label class="field__label" for="inl-off">Логин</label>
+                    <div class="field__control">
+                        <input class="field__input" id="inl-off" type="text" value="n.ivanov" disabled>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="textarea">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Textarea</h3>
+                <p class="sb-item__desc">Многострочное поле, высота 120 по умолчанию; растёт по содержимому (<code>field-sizing: content</code>). Счётчик символов — <code>.field__counter</code> + атрибут <code>data-counter</code> и <code>maxlength</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid">
+                <div class="field">
+                    <label class="field__label" for="ta-1">Комментарий</label>
+                    <div class="field__control field__control--textarea">
+                        <textarea class="field__input" id="ta-1" placeholder="Введите комментарий" maxlength="500" data-counter></textarea>
+                    </div>
+                    <div class="field__footer">
+                        <p class="field__helper">Подсказка к полю</p>
+                        <span class="field__counter" aria-live="polite">0 / 500</span>
+                    </div>
+                </div>
+                <div class="field field--error">
+                    <label class="field__label" for="ta-2">Комментарий</label>
+                    <div class="field__control field__control--textarea">
+                        <textarea class="field__input" id="ta-2" maxlength="500" data-counter>Прошу выдать доступ к Data Base CC для работы с отчётностью.</textarea>
+                    </div>
+                    <div class="field__footer">
+                        <p class="field__helper">Опишите задачу подробнее</p>
+                        <span class="field__counter" aria-live="polite">59 / 500</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="ta-3">Комментарий</label>
+                    <div class="field__control field__control--textarea">
+                        <textarea class="field__input" id="ta-3" placeholder="Введите комментарий" disabled></textarea>
+                    </div>
+                    <div class="field__footer">
+                        <p class="field__helper">Подсказка к полю</p>
+                        <span class="field__counter">0 / 500</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="select">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Select</h3>
+                <p class="sb-item__desc">Одиночный выбор: кнопка-поле и список на Popover API (Esc и клик мимо закрывают без JS). Стрелки ↑↓ двигаются по пунктам, выбранный отмечен <code>aria-selected</code>. У каждого списка — свой <code>id</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid">
+                <div class="field" data-select>
+                    <span class="field__label" id="sel-1-label">Подразделение</span>
+                    <button type="button" class="field__control select__trigger" popovertarget="sel-1-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sel-1-label sel-1-value">
+                        <span class="select__value" id="sel-1-value" data-empty>Выберите значение</span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="sel-1-list" popover role="listbox" aria-labelledby="sel-1-label">
+                        <button type="button" class="menu__item" role="option" data-value="fin" aria-selected="false"><span class="menu__label">Финансы и бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="cc" aria-selected="false"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="docs" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="svc" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="portal" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="department">
+                </div>
+                <div class="field" data-select>
+                    <span class="field__label" id="sel-2-label">Подразделение</span>
+                    <button type="button" class="field__control select__trigger" popovertarget="sel-2-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sel-2-label sel-2-value">
+                        <span class="select__value" id="sel-2-value">Финансы и бухгалтерия</span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="sel-2-list" popover role="listbox" aria-labelledby="sel-2-label">
+                        <button type="button" class="menu__item" role="option" data-value="fin" aria-selected="true"><span class="menu__label">Финансы и бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="cc" aria-selected="false"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="docs" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="svc" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="portal" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="department">
+                </div>
+                <div class="field field--error" data-select>
+                    <span class="field__label" id="sel-3-label">Подразделение</span>
+                    <button type="button" class="field__control select__trigger" popovertarget="sel-3-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sel-3-label sel-3-value">
+                        <span class="select__value" id="sel-3-value" data-empty>Выберите значение</span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="sel-3-list" popover role="listbox" aria-labelledby="sel-3-label">
+                        <button type="button" class="menu__item" role="option" data-value="fin" aria-selected="false"><span class="menu__label">Финансы и бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="cc" aria-selected="false"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="docs" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="svc" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="portal" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="department">
+                    <p class="field__helper">Выберите подразделение</p>
+                </div>
+                <div class="field" data-select>
+                    <span class="field__label" id="sel-4-label">Подразделение</span>
+                    <button type="button" class="field__control select__trigger" popovertarget="sel-4-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sel-4-label sel-4-value" disabled>
+                        <span class="select__value" id="sel-4-value" data-empty>Выберите значение</span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="sel-4-list" popover role="listbox" aria-labelledby="sel-4-label">
+                        <button type="button" class="menu__item" role="option" data-value="fin" aria-selected="false"><span class="menu__label">Финансы и бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="cc" aria-selected="false"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="docs" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="svc" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="portal" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="department">
+                </div>
+                <div class="field field--l" data-select>
+                    <span class="field__label" id="sel-5-label">Подразделение</span>
+                    <button type="button" class="field__control select__trigger" popovertarget="sel-5-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sel-5-label sel-5-value">
+                        <span class="select__value" id="sel-5-value">Работа с контрагентами</span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="sel-5-list" popover role="listbox" aria-labelledby="sel-5-label">
+                        <button type="button" class="menu__item" role="option" data-value="fin" aria-selected="false"><span class="menu__label">Финансы и бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="cc" aria-selected="true"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="docs" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="svc" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="portal" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="department">
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="menu">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Menu item / Dropdown menu</h3>
+                <p class="sb-item__desc">Пункт меню повторяет «Меню пользователя» навигации: высота 40, отступы 10/12, hover — #F4F6F8, выбранный — розовый текст и галочка. Панель — белая, радиус 12, рамка #E3E7EB, тень Popover. Открытие — <code>popovertarget</code>, без JS.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--top">
+                <div class="menu" role="menu" aria-label="Пример меню">
+                    <a class="menu__item" role="menuitem" href="#"><svg class="icon icon--20" aria-hidden="true"><use href="#i-grid"></use></svg><span class="menu__label">Приложения</span></a>
+                    <a class="menu__item" role="menuitem" href="#" aria-current="page"><svg class="icon icon--20" aria-hidden="true"><use href="#i-file"></use></svg><span class="menu__label">Доступы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></a>
+                    <a class="menu__item" role="menuitem" href="#"><svg class="icon icon--20" aria-hidden="true"><use href="#i-star"></use></svg><span class="menu__label">Закреплённые</span></a>
+                    <button type="button" class="menu__item" role="menuitem" disabled><svg class="icon icon--20" aria-hidden="true"><use href="#i-settings"></use></svg><span class="menu__label">Настройки</span></button>
+                    <hr class="menu__divider">
+                    <a class="menu__item" role="menuitem" href="login.html"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external-link"></use></svg><span class="menu__label">Выйти</span></a>
+                </div>
+                <div class="sb-col">
+                    <p class="sb-caption">Выпадающее меню (Popover API)</p>
+                    <button type="button" class="btn btn--outline" popovertarget="demo-menu" aria-haspopup="menu" aria-expanded="false">Действия<svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                    <div class="menu" id="demo-menu" popover role="menu" aria-label="Действия">
+                        <button type="button" class="menu__item" role="menuitem"><svg class="icon icon--20" aria-hidden="true"><use href="#i-edit"></use></svg><span class="menu__label">Редактировать</span></button>
+                        <button type="button" class="menu__item" role="menuitem"><svg class="icon icon--20" aria-hidden="true"><use href="#i-download"></use></svg><span class="menu__label">Скачать</span></button>
+                        <button type="button" class="menu__item" role="menuitem"><svg class="icon icon--20" aria-hidden="true"><use href="#i-star"></use></svg><span class="menu__label">В избранное</span></button>
+                        <hr class="menu__divider">
+                        <button type="button" class="menu__item" role="menuitem"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"></use></svg><span class="menu__label">Удалить</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="search">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Search</h3>
+                <p class="sb-item__desc">Поиск как в сайдбаре: без подписи, иконка search слева, крестик очистки появляется в заполненном состоянии (CSS <code>:placeholder-shown</code>).</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <div class="field search" data-search>
+                    <div class="field__control">
+                        <svg class="icon icon--20" aria-hidden="true"><use href="#i-search"></use></svg>
+                        <input class="field__input" type="search" placeholder="Введите запрос" aria-label="Поиск">
+                        <button type="button" class="field__action" data-clear aria-label="Очистить"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </div>
+                </div>
+                <div class="field search" data-search>
+                    <div class="field__control">
+                        <svg class="icon icon--20" aria-hidden="true"><use href="#i-search"></use></svg>
+                        <input class="field__input" type="search" placeholder="Введите запрос" aria-label="Поиск" value="Мониторинг">
+                        <button type="button" class="field__action" data-clear aria-label="Очистить"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="number-input">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Number input</h3>
+                <p class="sb-item__desc">Числовое поле со степпером (<code>input type="number"</code>). Кнопки − и + становятся неактивными на границах <code>min</code> / <code>max</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <div class="field number" data-number>
+                    <label class="field__label" for="num-1">Количество</label>
+                    <div class="field__control">
+                        <input class="field__input" id="num-1" type="number" inputmode="numeric" value="12" min="0" max="99" step="1">
+                        <div class="number__steps">
+                            <button type="button" class="number__step" data-step="down" aria-label="Уменьшить"><svg class="icon icon--16" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+                            <button type="button" class="number__step" data-step="up" aria-label="Увеличить"><svg class="icon icon--16" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="field number" data-number>
+                    <label class="field__label" for="num-2">Количество</label>
+                    <div class="field__control">
+                        <input class="field__input" id="num-2" type="number" inputmode="numeric" value="0" min="0" max="99" step="1" disabled>
+                        <div class="number__steps">
+                            <button type="button" class="number__step" data-step="down" aria-label="Уменьшить" disabled><svg class="icon icon--16" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+                            <button type="button" class="number__step" data-step="up" aria-label="Увеличить" disabled><svg class="icon icon--16" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+<section class="sb-section" id="s-choice" aria-labelledby="h-choice">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">04</p>
+        <h2 class="text-h2" id="h-choice">Формы: выбор, загрузка, даты</h2>
+        <p>Аналог <code>.form-check</code>, <code>.form-switch</code>, <code>.form-range</code>, тегов, загрузки файлов и календаря. Активный цвет — акцент #FF0078, неактивные элементы — серо-голубая шкала. Чекбоксы, радио и переключатели — нативные <code>input</code> с <code>appearance: none</code>: работают с формой, клавиатурой и скринридером без JS.</p>
+    </header>
+
+    <article class="sb-item" id="checkbox">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Checkbox</h3>
+                <p class="sb-item__desc">Флажок <code>input type="checkbox"</code>. Indeterminate — для «выбрать всё» в таблицах: задаётся свойством <code>el.indeterminate = true</code> (здесь — атрибутом <code>data-indeterminate</code>).</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--top">
+                <div class="sb-col">
+                    <p class="sb-caption">False</p>
+                    <label class="check"><input class="checkbox" type="checkbox">Подпись чекбокса</label>
+                    <label class="check"><input class="checkbox" type="checkbox" disabled>Подпись чекбокса</label>
+                </div>
+                <div class="sb-col">
+                    <p class="sb-caption">True</p>
+                    <label class="check"><input class="checkbox" type="checkbox" checked>Подпись чекбокса</label>
+                    <label class="check"><input class="checkbox" type="checkbox" checked disabled>Подпись чекбокса</label>
+                </div>
+                <div class="sb-col">
+                    <p class="sb-caption">Indeterminate</p>
+                    <label class="check"><input class="checkbox" type="checkbox" data-indeterminate>Выбрать всё</label>
+                    <label class="check"><input class="checkbox" type="checkbox" data-indeterminate disabled>Выбрать всё</label>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="radio">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Radio</h3>
+                <p class="sb-item__desc">Одиночный выбор из группы. Группу собирайте в <code>&lt;fieldset class="choice-group"&gt;</code> вертикально с шагом 12.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--top">
+                <fieldset class="choice-group">
+                    <legend class="field__label">Уровень доступа</legend>
+                    <label class="check"><input class="radio" type="radio" name="access" value="read" checked>Чтение</label>
+                    <label class="check"><input class="radio" type="radio" name="access" value="write">Чтение и запись</label>
+                    <label class="check"><input class="radio" type="radio" name="access" value="admin" disabled>Администратор</label>
+                </fieldset>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="switch">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Switch</h3>
+                <p class="sb-item__desc">Переключатель для мгновенно применяемых настроек: <code>input type="checkbox" role="switch"</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-col">
+                <label class="check check--switch"><input class="switch" type="checkbox" role="switch">Показывать закреплённые</label>
+                <label class="check check--switch"><input class="switch" type="checkbox" role="switch" checked>Уведомления на почту</label>
+                <label class="check check--switch"><input class="switch" type="checkbox" role="switch" disabled>Тёмная тема</label>
+                <label class="check check--switch"><input class="switch" type="checkbox" role="switch" checked disabled>Двухфакторный вход</label>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="slider">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Slider</h3>
+                <p class="sb-item__desc">Ползунок <code>input type="range"</code>: одиночное значение или диапазон (два ползунка на одной дорожке). Заполнение и подпись обновляет <code>data-slider</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <div class="slider" data-slider>
+                    <div class="slider__header">
+                        <label class="slider__label field__label" for="sl-1">Диапазон</label>
+                        <output class="slider__value" for="sl-1">40</output>
+                    </div>
+                    <div class="slider__track">
+                        <input class="slider__input" id="sl-1" type="range" min="0" max="100" value="40">
+                    </div>
+                </div>
+                <div class="slider" data-slider>
+                    <div class="slider__header">
+                        <span class="slider__label field__label" id="sl-2-label">Диапазон</span>
+                        <output class="slider__value">20 – 70</output>
+                    </div>
+                    <div class="slider__track">
+                        <input class="slider__input" type="range" min="0" max="100" value="20" aria-label="От" aria-describedby="sl-2-label">
+                        <input class="slider__input" type="range" min="0" max="100" value="70" aria-label="До" aria-describedby="sl-2-label">
+                    </div>
+                </div>
+                <div class="slider" data-slider>
+                    <div class="slider__header">
+                        <label class="slider__label field__label" for="sl-3">Диапазон</label>
+                        <output class="slider__value" for="sl-3">40</output>
+                    </div>
+                    <div class="slider__track">
+                        <input class="slider__input" id="sl-3" type="range" min="0" max="100" value="40" disabled>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="tag">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Tag</h3>
+                <p class="sb-item__desc">Тег/чип: выбранные значения мультиселекта, фильтры. Removable — крестик удаления <code>.tag__remove</code>; переключаемый фильтр — <code>button.tag</code> с <code>aria-pressed</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--tight">
+                <span class="tag">Тег<button type="button" class="tag__remove" data-dismiss aria-label="Удалить тег"><svg class="icon icon--14" aria-hidden="true"><use href="#i-x"></use></svg></button></span>
+                <span class="tag tag--selected">Тег<button type="button" class="tag__remove" data-dismiss aria-label="Удалить тег"><svg class="icon icon--14" aria-hidden="true"><use href="#i-x"></use></svg></button></span>
+                <span class="tag">Тег<button type="button" class="tag__remove" aria-label="Удалить тег" disabled><svg class="icon icon--14" aria-hidden="true"><use href="#i-x"></use></svg></button></span>
+                <button type="button" class="tag" aria-pressed="false">Фильтр-переключатель</button>
+                <span class="tag">Без удаления</span>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="multiselect">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Multiselect</h3>
+                <p class="sb-item__desc">Множественный выбор: выбранные значения — теги внутри поля, поле растёт по высоте. Крестик на теге снимает выбор, не открывая список.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid sb-grid--wide">
+                <div class="field" data-multiselect>
+                    <span class="field__label" id="ms-1-label">Подразделения</span>
+                    <button type="button" class="field__control select__trigger multiselect__trigger" popovertarget="ms-1-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ms-1-label">
+                        <span class="multiselect__values" data-placeholder="Выберите значения"></span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="ms-1-list" popover role="listbox" aria-multiselectable="true" aria-labelledby="ms-1-label">
+                        <button type="button" class="menu__item" role="option" data-value="Финансы" aria-selected="true"><span class="menu__label">Финансы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Бухгалтерия" aria-selected="true"><span class="menu__label">Бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Работа с контрагентами" aria-selected="true"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Адм. документы" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Сервисы" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Портал" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="departments">
+                </div>
+                <div class="field" data-multiselect>
+                    <span class="field__label" id="ms-2-label">Подразделения</span>
+                    <button type="button" class="field__control select__trigger multiselect__trigger" popovertarget="ms-2-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ms-2-label">
+                        <span class="multiselect__values" data-placeholder="Выберите значения"></span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="ms-2-list" popover role="listbox" aria-multiselectable="true" aria-labelledby="ms-2-label">
+                        <button type="button" class="menu__item" role="option" data-value="Финансы" aria-selected="false"><span class="menu__label">Финансы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Бухгалтерия" aria-selected="false"><span class="menu__label">Бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Работа с контрагентами" aria-selected="false"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Адм. документы" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Сервисы" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Портал" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="departments">
+                </div>
+                <div class="field" data-multiselect>
+                    <span class="field__label" id="ms-3-label">Подразделения</span>
+                    <button type="button" class="field__control select__trigger multiselect__trigger" popovertarget="ms-3-list" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ms-3-label" disabled>
+                        <span class="multiselect__values" data-placeholder="Выберите значения"></span>
+                        <svg class="icon icon--20 select__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="menu menu--fit" id="ms-3-list" popover role="listbox" aria-multiselectable="true" aria-labelledby="ms-3-label">
+                        <button type="button" class="menu__item" role="option" data-value="Финансы" aria-selected="false"><span class="menu__label">Финансы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Бухгалтерия" aria-selected="false"><span class="menu__label">Бухгалтерия</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Работа с контрагентами" aria-selected="false"><span class="menu__label">Работа с контрагентами</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Адм. документы" aria-selected="false"><span class="menu__label">Адм. документы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Сервисы" aria-selected="false"><span class="menu__label">Сервисы</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        <button type="button" class="menu__item" role="option" data-value="Портал" aria-selected="false"><span class="menu__label">Портал</span><svg class="icon icon--20 menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                    <input type="hidden" name="departments">
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="file-upload">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">File upload</h3>
+                <p class="sb-item__desc">Зона загрузки (drag &amp; drop) — <code>&lt;label class="dropzone"&gt;</code> со скрытым <code>input type="file"</code>: клик и клавиатура работают нативно. Перетащите файл в зону — он появится в списке; файл больше 10 МБ даст состояние ошибки.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid sb-grid--wide">
+                <label class="dropzone" data-dropzone="upload-list">
+                    <input class="visually-hidden" type="file" multiple accept=".pdf,.docx,.xlsx">
+                    <span class="dropzone__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+                    <span class="dropzone__title">Перетащите файл сюда или <b>выберите</b></span>
+                    <span class="dropzone__hint">PDF, DOCX, XLSX — до 10 МБ</span>
+                </label>
+                <label class="dropzone">
+                    <input class="visually-hidden" type="file" disabled>
+                    <span class="dropzone__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+                    <span class="dropzone__title">Перетащите файл сюда или <b>выберите</b></span>
+                    <span class="dropzone__hint">PDF, DOCX, XLSX — до 10 МБ</span>
+                </label>
+            </div>
+            <div class="sb-col" id="upload-list">
+                <div class="file-item">
+                    <span class="file-item__icon"><svg class="icon icon--20" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span class="file-item__info">
+                        <span class="file-item__name">Отчёт_ноябрь_2026.xlsx</span>
+                        <progress class="file-item__progress" max="100" value="62" aria-label="Загрузка файла">62 %</progress>
+                        <span class="file-item__meta">Загрузка… 62%</span>
+                    </span>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Отменить загрузку"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="file-item">
+                    <span class="file-item__icon"><svg class="icon icon--20" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span class="file-item__info">
+                        <span class="file-item__name">Отчёт_ноябрь_2026.xlsx</span>
+                        <span class="file-item__meta">1,2 МБ · загружен</span>
+                    </span>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Удалить файл"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                </div>
+                <div class="file-item file-item--error">
+                    <span class="file-item__icon"><svg class="icon icon--20" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span class="file-item__info">
+                        <span class="file-item__name">Отчёт_ноябрь_2026.xlsx</span>
+                        <span class="file-item__meta">Не удалось загрузить файл</span>
+                    </span>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Убрать файл"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="date-picker">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Date picker</h3>
+                <p class="sb-item__desc">Поле «Дата» (маска ДД.ММ.ГГГГ) и календарь: неделя с понедельника, названия месяцев — <code>Intl</code>, стрелки двигают фокус по дням. Сегодня — розовая рамка, выбранный день — заливка. Пример справа — статичная разметка панели; в поле «Дата» ту же сетку строит <code>components.js</code> (пустой <code>&lt;div class="calendar" data-calendar&gt;</code>).</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--top">
+                <div class="field" data-datepicker>
+                    <label class="field__label" for="date-1">Дата</label>
+                    <div class="field__control" id="date-1-control">
+                        <input class="field__input" id="date-1" type="text" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off">
+                        <button type="button" class="field__action" popovertarget="date-1-cal" aria-label="Открыть календарь"><svg class="icon icon--20" aria-hidden="true"><use href="#i-calendar"></use></svg></button>
+                    </div>
+                    <div class="calendar" id="date-1-cal" popover data-calendar data-anchor="date-1-control" aria-label="Выбор даты"></div>
+                </div>
+                <div class="calendar" data-calendar data-value="2026-11-18" data-today="2026-11-24" aria-label="Календарь">
+                    <div class="calendar__header">
+                        <button type="button" class="btn btn--ghost btn--icon btn--s" data-cal="-1" aria-label="Предыдущий месяц"><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                        <p class="calendar__title" aria-live="polite">ноябрь 2026</p>
+                        <button type="button" class="btn btn--ghost btn--icon btn--s" data-cal="1" aria-label="Следующий месяц"><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                    </div>
+                    <div class="calendar__grid" role="grid">
+                        <span class="calendar__weekday text-caption">Пн</span>
+                        <span class="calendar__weekday text-caption">Вт</span>
+                        <span class="calendar__weekday text-caption">Ср</span>
+                        <span class="calendar__weekday text-caption">Чт</span>
+                        <span class="calendar__weekday text-caption">Пт</span>
+                        <span class="calendar__weekday text-caption">Сб</span>
+                        <span class="calendar__weekday text-caption">Вс</span>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-10-26" aria-label="26 октября 2026 г." aria-pressed="false" tabindex="-1">26</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-10-27" aria-label="27 октября 2026 г." aria-pressed="false" tabindex="-1">27</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-10-28" aria-label="28 октября 2026 г." aria-pressed="false" tabindex="-1">28</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-10-29" aria-label="29 октября 2026 г." aria-pressed="false" tabindex="-1">29</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-10-30" aria-label="30 октября 2026 г." aria-pressed="false" tabindex="-1">30</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-10-31" aria-label="31 октября 2026 г." aria-pressed="false" tabindex="-1">31</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-01" aria-label="1 ноября 2026 г." aria-pressed="false" tabindex="-1">1</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-02" aria-label="2 ноября 2026 г." aria-pressed="false" tabindex="-1">2</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-03" aria-label="3 ноября 2026 г." aria-pressed="false" tabindex="-1">3</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-04" aria-label="4 ноября 2026 г." aria-pressed="false" tabindex="-1">4</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-05" aria-label="5 ноября 2026 г." aria-pressed="false" tabindex="-1">5</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-06" aria-label="6 ноября 2026 г." aria-pressed="false" tabindex="-1">6</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-07" aria-label="7 ноября 2026 г." aria-pressed="false" tabindex="-1">7</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-08" aria-label="8 ноября 2026 г." aria-pressed="false" tabindex="-1">8</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-09" aria-label="9 ноября 2026 г." aria-pressed="false" tabindex="-1">9</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-10" aria-label="10 ноября 2026 г." aria-pressed="false" tabindex="-1">10</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-11" aria-label="11 ноября 2026 г." aria-pressed="false" tabindex="-1">11</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-12" aria-label="12 ноября 2026 г." aria-pressed="false" tabindex="-1">12</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-13" aria-label="13 ноября 2026 г." aria-pressed="false" tabindex="-1">13</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-14" aria-label="14 ноября 2026 г." aria-pressed="false" tabindex="-1">14</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-15" aria-label="15 ноября 2026 г." aria-pressed="false" tabindex="-1">15</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-16" aria-label="16 ноября 2026 г." aria-pressed="false" tabindex="-1">16</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-17" aria-label="17 ноября 2026 г." aria-pressed="false" tabindex="-1">17</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-18" aria-label="18 ноября 2026 г." aria-pressed="true" tabindex="0">18</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-19" aria-label="19 ноября 2026 г." aria-pressed="false" tabindex="-1">19</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-20" aria-label="20 ноября 2026 г." aria-pressed="false" tabindex="-1">20</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-21" aria-label="21 ноября 2026 г." aria-pressed="false" tabindex="-1">21</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-22" aria-label="22 ноября 2026 г." aria-pressed="false" tabindex="-1">22</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-23" aria-label="23 ноября 2026 г." aria-pressed="false" tabindex="-1">23</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-24" aria-label="24 ноября 2026 г." aria-pressed="false" aria-current="date" tabindex="-1">24</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-25" aria-label="25 ноября 2026 г." aria-pressed="false" tabindex="-1">25</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-26" aria-label="26 ноября 2026 г." aria-pressed="false" tabindex="-1">26</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-27" aria-label="27 ноября 2026 г." aria-pressed="false" tabindex="-1">27</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-28" aria-label="28 ноября 2026 г." aria-pressed="false" tabindex="-1">28</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-29" aria-label="29 ноября 2026 г." aria-pressed="false" tabindex="-1">29</button>
+                        <button type="button" class="calendar__day" data-date="2026-11-30" aria-label="30 ноября 2026 г." aria-pressed="false" tabindex="-1">30</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-12-01" aria-label="1 декабря 2026 г." aria-pressed="false" tabindex="-1">1</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-12-02" aria-label="2 декабря 2026 г." aria-pressed="false" tabindex="-1">2</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-12-03" aria-label="3 декабря 2026 г." aria-pressed="false" tabindex="-1">3</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-12-04" aria-label="4 декабря 2026 г." aria-pressed="false" tabindex="-1">4</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-12-05" aria-label="5 декабря 2026 г." aria-pressed="false" tabindex="-1">5</button>
+                        <button type="button" class="calendar__day is-outside" data-date="2026-12-06" aria-label="6 декабря 2026 г." aria-pressed="false" tabindex="-1">6</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+<section class="sb-section" id="s-indicators" aria-labelledby="h-indicators">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">05</p>
+        <h2 class="text-h2" id="h-indicators">Индикаторы и статусы</h2>
+        <p>Аналог <code>.badge</code>, <code>.progress</code>, <code>.spinner</code>, <code>.placeholder</code>, <code>.tooltip</code> в Bootstrap, плюс аватар и чип пользователя из шапки портала.</p>
+    </header>
+
+    <article class="sb-item" id="badge">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Badge</h3>
+                <p class="sb-item__desc">Статусы в таблицах и счётчики. Soft — по умолчанию, <code>--solid</code> — для акцентных меток и счётчиков; <code>.badge__dot</code> добавляет точку-индикатор.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--tight">
+                <p class="sb-caption" style="inline-size: 64px">Soft</p>
+                <span class="badge badge--accent">Статус</span>
+                <span class="badge">Статус</span>
+                <span class="badge badge--success">Статус</span>
+                <span class="badge badge--warning">Статус</span>
+                <span class="badge badge--danger">Статус</span>
+                <span class="badge badge--info">Статус</span>
+            </div>
+            <div class="sb-row sb-row--tight">
+                <p class="sb-caption" style="inline-size: 64px">Solid</p>
+                <span class="badge badge--accent badge--solid">Статус</span>
+                <span class="badge badge--solid">Статус</span>
+                <span class="badge badge--success badge--solid">Статус</span>
+                <span class="badge badge--warning badge--solid">Статус</span>
+                <span class="badge badge--danger badge--solid">Статус</span>
+                <span class="badge badge--info badge--solid">Статус</span>
+            </div>
+            <div class="sb-row sb-row--tight">
+                <p class="sb-caption" style="inline-size: 64px">Dot</p>
+                <span class="badge badge--success"><span class="badge__dot"></span>Активно</span>
+                <span class="badge badge--warning"><span class="badge__dot"></span>На проверке</span>
+                <span class="badge badge--accent badge--solid">12</span>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="avatar">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Avatar / User chip</h3>
+                <p class="sb-item__desc">Аватар: инициалы на розовом фоне или иконка-заглушка (фото — <code>&lt;img&gt;</code> внутри). Размеры 24/32/40/48. Чип пользователя — как в шапке портала.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <span class="avatar avatar--24" aria-label="Стивен Робертсон" role="img">СР</span>
+                <span class="avatar" aria-label="Стивен Робертсон" role="img">СР</span>
+                <span class="avatar avatar--40" aria-label="Стивен Робертсон" role="img">СР</span>
+                <span class="avatar avatar--48" aria-label="Стивен Робертсон" role="img">СР</span>
+            </div>
+            <div class="sb-row">
+                <span class="avatar avatar--24 avatar--icon" aria-hidden="true"><svg class="icon icon--24" aria-hidden="true"><use href="#i-user"></use></svg></span>
+                <span class="avatar avatar--icon" aria-hidden="true"><svg class="icon icon--24" aria-hidden="true"><use href="#i-user"></use></svg></span>
+                <span class="avatar avatar--40 avatar--icon" aria-hidden="true"><svg class="icon icon--24" aria-hidden="true"><use href="#i-user"></use></svg></span>
+                <span class="avatar avatar--48 avatar--icon" aria-hidden="true"><svg class="icon icon--24" aria-hidden="true"><use href="#i-user"></use></svg></span>
+            </div>
+            <div class="sb-row">
+                <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false">
+                    <span class="avatar" aria-hidden="true">СР</span>
+                    <span class="user-chip__name">Steven<br>Robertson</span>
+                    <svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                </button>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="progress">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Progress</h3>
+                <p class="sb-item__desc">Линейный прогресс 6 px на нативном <code>&lt;progress&gt;</code>: доступен скринридерам без ARIA. 100 % — <code>.is-complete</code>, зелёный.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid">
+                <div class="progress">
+                    <div class="progress__header"><span class="progress__label" id="pr-25">Загрузка данных</span><span class="progress__value">25%</span></div>
+                    <progress class="progress__bar" max="100" value="25" aria-labelledby="pr-25">25 %</progress>
+                </div>
+                <div class="progress">
+                    <div class="progress__header"><span class="progress__label" id="pr-50">Загрузка данных</span><span class="progress__value">50%</span></div>
+                    <progress class="progress__bar" max="100" value="50" aria-labelledby="pr-50">50 %</progress>
+                </div>
+                <div class="progress">
+                    <div class="progress__header"><span class="progress__label" id="pr-75">Загрузка данных</span><span class="progress__value">75%</span></div>
+                    <progress class="progress__bar" max="100" value="75" aria-labelledby="pr-75">75 %</progress>
+                </div>
+                <div class="progress">
+                    <div class="progress__header"><span class="progress__label" id="pr-100">Загрузка данных</span><span class="progress__value">100%</span></div>
+                    <progress class="progress__bar is-complete" max="100" value="100" aria-labelledby="pr-100">100 %</progress>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="spinner">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Spinner</h3>
+                <p class="sb-item__desc">Индикатор загрузки: кольцо с акцентной дугой, вращение 0.8 с linear; при <code>prefers-reduced-motion</code> — медленнее. Размеры S 16 / M 24 / L 40.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <span class="spinner spinner--s" role="status" aria-label="Загрузка"></span>
+                <span class="spinner" role="status" aria-label="Загрузка"></span>
+                <span class="spinner spinner--l" role="status" aria-label="Загрузка"></span>
+                <button type="button" class="btn btn--primary" disabled aria-busy="true"><span class="spinner spinner--s" aria-hidden="true"></span>Сохранение…</button>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="skeleton">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Skeleton</h3>
+                <p class="sb-item__desc">Заглушки при загрузке карточек «Избранного» и строк таблиц, с мягким переливом (отключается при <code>prefers-reduced-motion</code>).</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--top" aria-busy="true" aria-label="Загрузка">
+                <div class="skeleton-text">
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                </div>
+                <span class="skeleton skeleton--circle"></span>
+                <div class="skeleton-card">
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="tooltip">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Tooltip</h3>
+                <p class="sb-item__desc">Тёмная подсказка #323E48, текст 12 px, радиус 6. Статичная разметка <code>.tooltip--top|bottom|left|right</code> — для макетов; в интерфейсе — атрибут <code>data-tooltip</code> на элементе: подсказка появится при наведении и фокусе, без JS. Наведите на иконки во втором ряду.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row" style="padding-block: 8px">
+                <span class="tooltip tooltip--top" role="tooltip">Добавить в избранное</span>
+                <span class="tooltip tooltip--bottom" role="tooltip">Добавить в избранное</span>
+                <span class="tooltip tooltip--left" role="tooltip">Добавить в избранное</span>
+                <span class="tooltip tooltip--right" role="tooltip">Добавить в избранное</span>
+            </div>
+            <div class="sb-row" style="padding-block: 32px 8px">
+                <button type="button" class="btn btn--ghost btn--icon" aria-label="Добавить в избранное" data-tooltip="Добавить в избранное"><svg class="icon icon--24" aria-hidden="true"><use href="#i-star"></use></svg></button>
+                <button type="button" class="btn btn--ghost btn--icon" aria-label="Скачать" data-tooltip="Скачать отчёт" data-tooltip-placement="bottom"><svg class="icon icon--24" aria-hidden="true"><use href="#i-download"></use></svg></button>
+                <button type="button" class="btn btn--ghost btn--icon" aria-label="Настройки" data-tooltip="Настройки" data-tooltip-placement="right"><svg class="icon icon--24" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+<section class="sb-section" id="s-navigation" aria-labelledby="h-navigation">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">06</p>
+        <h2 class="text-h2" id="h-navigation">Навигация</h2>
+        <p>Аналог <code>.nav-tabs</code>, <code>.nav-pills</code>, <code>.breadcrumb</code>, <code>.pagination</code>, <code>.list-group</code> в Bootstrap. Активный элемент — розовый текст #FF0078; выбранный пункт меню — фон #FFEBF4, как в сайдбаре «Макета №1».</p>
+    </header>
+
+    <article class="sb-item" id="nav-item">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Nav item</h3>
+                <p class="sb-item__desc">Пункт бокового меню — тот же <code>.nav-item</code>, что в сайдбаре портала: Mont SemiBold 16, иконка 24, шеврон 16. Текущий раздел — <code>aria-current="page"</code>, свёрнутый сайдбар — <code>.nav-item--collapsed</code> (40×40).</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row sb-row--top">
+                <nav class="sidebar-nav" aria-label="Пример меню">
+                <a href="#" class="nav-item">
+                    <span class="nav-item__body">
+                        <span class="nav-item__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                        <span class="nav-item__label">Приложения</span>
+                    </span>
+                    <span class="nav-item__chevron"><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                </a>
+                <a href="#" class="nav-item" aria-current="page">
+                    <span class="nav-item__body">
+                        <span class="nav-item__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                        <span class="nav-item__label">Избранное</span>
+                    </span>
+                    <span class="nav-item__chevron"><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-item__body">
+                        <span class="nav-item__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                        <span class="nav-item__label">Доступы</span>
+                    </span>
+                    <span class="nav-item__chevron"><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                </a>
+                </nav>
+                <nav class="sidebar-nav" aria-label="Свёрнутое меню">
+                <a href="#" class="nav-item nav-item--collapsed" aria-label="Приложения">
+                    <span class="nav-item__body">
+                        <span class="nav-item__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                    </span>
+                </a>
+                <a href="#" class="nav-item nav-item--collapsed" aria-current="page" aria-label="Избранное">
+                    <span class="nav-item__body">
+                        <span class="nav-item__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                    </span>
+                </a>
+                <a href="#" class="nav-item nav-item--collapsed" aria-label="Доступы">
+                    <span class="nav-item__body">
+                        <span class="nav-item__icon"><svg class="icon icon--24" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                    </span>
+                </a>
+                </nav>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="tabs">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Tabs</h3>
+                <p class="sb-item__desc">Вкладки страницы по WAI-ARIA: стрелки ← → и Home/End переключают вкладки, панели связаны через <code>aria-controls</code>. Линия 1 px #E3E7EB, активная — 2 px #FF0078; счётчик — <code>.tab__counter</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="tabs" role="tablist" aria-label="Разделы портала" data-tabs>
+                <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Избранное</button>
+                <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Приложения<span class="tab__counter">12</span></button>
+                <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Доступы</button>
+                <button type="button" class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" disabled>Архив</button>
+            </div>
+            <div class="tab-panel text-body-m" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">Карточки избранных приложений.</div>
+            <div class="tab-panel text-body-m" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>Каталог: 12 приложений.</div>
+            <div class="tab-panel text-body-m" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>Выданные доступы и заявки.</div>
+            <div class="tab-panel text-body-m" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden></div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="segmented">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Segmented control</h3>
+                <p class="sb-item__desc">Сегментированный переключатель (Tab · Pill): вид «плитка/список», периоды. Сделан на радиокнопках — работает без JS и с клавиатуры.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row">
+                <fieldset class="segmented">
+                    <legend class="visually-hidden">Период</legend>
+                    <label class="segmented__item"><input type="radio" name="period" value="day">День</label>
+                    <label class="segmented__item"><input type="radio" name="period" value="week" checked>Неделя</label>
+                    <label class="segmented__item"><input type="radio" name="period" value="month">Месяц</label>
+                    <label class="segmented__item"><input type="radio" name="period" value="year">Год</label>
+                    <label class="segmented__item"><input type="radio" name="period" value="all" disabled>Всё время</label>
+                </fieldset>
+                <fieldset class="segmented">
+                    <legend class="visually-hidden">Вид</legend>
+                    <label class="segmented__item" aria-label="Плитка"><input type="radio" name="view" value="grid" checked><svg class="icon icon--16" aria-hidden="true"><use href="#i-grid"></use></svg></label>
+                    <label class="segmented__item" aria-label="Список"><input type="radio" name="view" value="list"><svg class="icon icon--16" aria-hidden="true"><use href="#i-menu"></use></svg></label>
+                </fieldset>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="breadcrumbs">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Breadcrumbs</h3>
+                <p class="sb-item__desc">Хлебные крошки: разделитель — chevron-right 16 (CSS-маска, в разметке не нужен), текущая страница — <code>aria-current="page"</code>, без ссылки.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                <ol>
+                    <li><a class="breadcrumbs__link" href="#" aria-label="Главная"><svg class="icon icon--16" aria-hidden="true"><use href="#i-home"></use></svg></a></li>
+                    <li><a class="breadcrumbs__link" href="#">Приложения</a></li>
+                    <li><a class="breadcrumbs__link" href="#">Финансы</a></li>
+                    <li><a class="breadcrumbs__link" aria-current="page">Мониторинг CC</a></li>
+                </ol>
+            </nav>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="pagination">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Pagination</h3>
+                <p class="sb-item__desc">Квадраты 36×36, радиус 8; активная страница — заливка акцентом, «назад/вперёд» — с рамкой. В примере переключение работает (<code>data-pagination</code>); в бою это ссылки <code>?page=N</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <nav class="pagination" aria-label="Страницы" data-pagination data-pages="12" data-per-page="10" data-total="120">
+                <span class="pagination__summary">Показано 1–10 из 120</span>
+                <ul>
+                    <li><button type="button" class="page-item page-item--nav" aria-label="Предыдущая страница" disabled><svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button></li>
+                    <li><button type="button" class="page-item" aria-current="page" aria-label="Страница 1">1</button></li>
+                    <li><button type="button" class="page-item" aria-label="Страница 2">2</button></li>
+                    <li><button type="button" class="page-item" aria-label="Страница 3">3</button></li>
+                    <li><span class="page-item page-item--ellipsis" aria-hidden="true">…</span></li>
+                    <li><button type="button" class="page-item" aria-label="Страница 12">12</button></li>
+                    <li><button type="button" class="page-item page-item--nav" aria-label="Следующая страница"><svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                </ul>
+            </nav>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="stepper">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Stepper</h3>
+                <p class="sb-item__desc">Шаги мастера (например, заявка на доступ): выполнен — галочка, текущий — акцент и <code>aria-current="step"</code>, предстоящий — серый. Соединительные линии рисует CSS.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <ol class="stepper" aria-label="Заявка на доступ">
+                <li class="step step--done">
+                    <span class="step__circle"><svg class="icon icon--16" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                    <span class="step__text"><span class="step__title">Приложение</span><span class="step__description">Выбрано</span></span>
+                </li>
+                <li class="step step--current" aria-current="step">
+                    <span class="step__circle">2</span>
+                    <span class="step__text"><span class="step__title">Роль</span><span class="step__description">Уровень доступа</span></span>
+                </li>
+                <li class="step step--upcoming">
+                    <span class="step__circle">3</span>
+                    <span class="step__text"><span class="step__title">Подтверждение</span><span class="step__description">Отправка заявки</span></span>
+                </li>
+            </ol>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+<section class="sb-section" id="s-tables" aria-labelledby="h-tables">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">07</p>
+        <h2 class="text-h2" id="h-tables">Таблицы</h2>
+        <p>Аналог <code>.table</code> / <code>.table-hover</code> в Bootstrap. Таблица — на белой карточке с рамкой #E3E7EB и радиусом 12; шапка — фон #F9FAFB, подписи 12 SemiBold #6A8398; строки 56 px, hover — #F9FAFB, выбранная — #FFF5FA.</p>
+    </header>
+
+    <article class="sb-item" id="data-table">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Table toolbar + Data table</h3>
+                <p class="sb-item__desc">Собранная таблица на семантическом <code>&lt;table&gt;</code>: панель (поиск, фильтр, основное действие), шапка с сортировкой (<code>aria-sort</code>), типы ячеек — Text + caption, User, Status, Link, Checkbox, Actions — и пагинация. «Выбрать всё» переходит в indeterminate при частичном выборе; сортировка работает по клику на заголовок.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview sb-preview--plain" data-snippet>
+            <div class="table-card">
+                <div class="table-toolbar">
+                    <h4 class="table-toolbar__title text-h4">Приложения</h4>
+                    <div class="field search table-toolbar__search" data-search>
+                        <div class="field__control">
+                            <svg class="icon icon--20" aria-hidden="true"><use href="#i-search"></use></svg>
+                            <input class="field__input" type="search" placeholder="Введите запрос" aria-label="Поиск по таблице">
+                            <button type="button" class="field__action" data-clear aria-label="Очистить"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn--outline"><svg class="icon icon--20" aria-hidden="true"><use href="#i-filter"></use></svg>Фильтры</button>
+                    <button type="button" class="btn btn--primary"><svg class="icon icon--20" aria-hidden="true"><use href="#i-plus"></use></svg>Добавить</button>
+                </div>
+                <div class="table-scroll">
+                    <table class="table" data-table>
+                        <thead>
+                            <tr>
+                                <th class="table__check" scope="col"><input class="checkbox table__select" type="checkbox" aria-label="Выбрать все строки"></th>
+                                <th scope="col"><button type="button" class="table__sort">Приложение<svg class="icon icon-sort-none" aria-hidden="true"><use href="#i-chevrons-up-down"></use></svg><svg class="icon icon-sort-asc" aria-hidden="true"><use href="#i-arrow-up"></use></svg><svg class="icon icon-sort-desc" aria-hidden="true"><use href="#i-arrow-down"></use></svg></button></th>
+                                <th scope="col">Владелец</th>
+                                <th scope="col">Статус</th>
+                                <th scope="col" aria-sort="descending"><button type="button" class="table__sort">Обновлено<svg class="icon icon-sort-none" aria-hidden="true"><use href="#i-chevrons-up-down"></use></svg><svg class="icon icon-sort-asc" aria-hidden="true"><use href="#i-arrow-up"></use></svg><svg class="icon icon-sort-desc" aria-hidden="true"><use href="#i-arrow-down"></use></svg></button></th>
+                                <th class="table__actions" scope="col"><span class="visually-hidden">Действия</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="table__check"><input class="checkbox table__select" type="checkbox" aria-label="Выбрать «Data Base CC»"></td>
+                            <td data-sort="Data Base CC"><div class="cell-stack"><span>Data Base CC</span><span>Финансы и бухгалтерия</span></div></td>
+                            <td><div class="cell-user"><span class="avatar" aria-hidden="true">НИ</span>Никита Иванов</div></td>
+                            <td><span class="badge badge--success">Активно</span></td>
+                            <td data-sort="2026-11-17"><time datetime="2026-11-17">17.11.2026</time></td>
+                            <td class="table__actions"><div>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Редактировать" data-tooltip="Редактировать"><svg class="icon icon--16" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Ещё действия" data-tooltip="Ещё"><svg class="icon icon--16" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                            </div></td>
+                        </tr>
+                        <tr>
+                            <td class="table__check"><input class="checkbox table__select" type="checkbox" aria-label="Выбрать «Мониторинг CC»"></td>
+                            <td data-sort="Мониторинг CC"><div class="cell-stack"><span>Мониторинг CC</span><span>Работа с контрагентами</span></div></td>
+                            <td><div class="cell-user"><span class="avatar" aria-hidden="true">ОС</span>Ольга Смирнова</div></td>
+                            <td><span class="badge badge--warning">На проверке</span></td>
+                            <td data-sort="2026-11-15"><time datetime="2026-11-15">15.11.2026</time></td>
+                            <td class="table__actions"><div>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Редактировать" data-tooltip="Редактировать"><svg class="icon icon--16" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Ещё действия" data-tooltip="Ещё"><svg class="icon icon--16" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                            </div></td>
+                        </tr>
+                        <tr>
+                            <td class="table__check"><input class="checkbox table__select" type="checkbox" aria-label="Выбрать «Репортер»" checked></td>
+                            <td data-sort="Репортер"><div class="cell-stack"><span>Репортер</span><span>Адм. документы</span></div></td>
+                            <td><div class="cell-user"><span class="avatar" aria-hidden="true">SR</span>Steven Robertson</div></td>
+                            <td><span class="badge badge--info">В работе</span></td>
+                            <td data-sort="2026-11-12"><time datetime="2026-11-12">12.11.2026</time></td>
+                            <td class="table__actions"><div>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Редактировать" data-tooltip="Редактировать"><svg class="icon icon--16" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Ещё действия" data-tooltip="Ещё"><svg class="icon icon--16" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                            </div></td>
+                        </tr>
+                        <tr>
+                            <td class="table__check"><input class="checkbox table__select" type="checkbox" aria-label="Выбрать «Опросы»"></td>
+                            <td data-sort="Опросы"><div class="cell-stack"><span>Опросы</span><span>Сервисы</span></div></td>
+                            <td><div class="cell-user"><span class="avatar" aria-hidden="true">АП</span>Анна Петрова</div></td>
+                            <td><span class="badge">Черновик</span></td>
+                            <td data-sort="2026-11-09"><time datetime="2026-11-09">09.11.2026</time></td>
+                            <td class="table__actions"><div>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Редактировать" data-tooltip="Редактировать"><svg class="icon icon--16" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Ещё действия" data-tooltip="Ещё"><svg class="icon icon--16" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                            </div></td>
+                        </tr>
+                        <tr>
+                            <td class="table__check"><input class="checkbox table__select" type="checkbox" aria-label="Выбрать «Реестр изменений на портале»"></td>
+                            <td data-sort="Реестр изменений на портале"><div class="cell-stack"><span>Реестр изменений на портале</span><span>Портал</span></div></td>
+                            <td><div class="cell-user"><span class="avatar" aria-hidden="true">ИК</span>Илья Козлов</div></td>
+                            <td><span class="badge badge--danger">Отклонено</span></td>
+                            <td data-sort="2026-11-02"><time datetime="2026-11-02">02.11.2026</time></td>
+                            <td class="table__actions"><div>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Редактировать" data-tooltip="Редактировать"><svg class="icon icon--16" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                                <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Ещё действия" data-tooltip="Ещё"><svg class="icon icon--16" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                            </div></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <nav class="pagination" aria-label="Страницы таблицы" data-pagination data-pages="12" data-per-page="10" data-total="120">
+                        <span class="pagination__summary">Показано 1–10 из 120</span>
+                        <ul>
+                            <li><button type="button" class="page-item page-item--nav" aria-label="Предыдущая страница" disabled><svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button></li>
+                            <li><button type="button" class="page-item" aria-current="page" aria-label="Страница 1">1</button></li>
+                            <li><button type="button" class="page-item" aria-label="Страница 2">2</button></li>
+                            <li><button type="button" class="page-item" aria-label="Страница 3">3</button></li>
+                            <li><span class="page-item page-item--ellipsis" aria-hidden="true">…</span></li>
+                            <li><button type="button" class="page-item" aria-label="Страница 12">12</button></li>
+                            <li><button type="button" class="page-item page-item--nav" aria-label="Следующая страница"><svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+<section class="sb-section" id="s-feedback" aria-labelledby="h-feedback">
+    <header class="sb-section__head">
+        <p class="text-overline sb-section__num">08</p>
+        <h2 class="text-h2" id="h-feedback">Обратная связь и контейнеры</h2>
+        <p>Аналог <code>.alert</code>, <code>.toast</code>, <code>.modal</code>, <code>.card</code>, <code>.accordion</code> в Bootstrap. Карточки повторяют «Fav direct link» из «Макета №1»: белые, радиус 12, тень Shadow/Card.</p>
+    </header>
+
+    <article class="sb-item" id="alert">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Alert</h3>
+                <p class="sb-item__desc">Встроенное сообщение на странице. Цвет по типу: <code>--success</code>, <code>--warning</code>, <code>--danger</code> (Info — по умолчанию). Кнопка закрытия — <code>data-dismiss</code>; заголовок необязателен.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid sb-grid--wide">
+                <div class="alert" role="status">
+                    <svg class="icon icon--20" aria-hidden="true"><use href="#i-info"></use></svg>
+                    <div class="alert__body">
+                        <p class="alert__title">Обновление портала</p>
+                        <p class="alert__text">В субботу с 22:00 до 23:00 сервисы будут недоступны.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="alert alert--success" role="status">
+                    <svg class="icon icon--20" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                    <div class="alert__body">
+                        <p class="alert__title">Заявка отправлена</p>
+                        <p class="alert__text">Доступ к «Data Base CC» будет выдан в течение дня.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="alert alert--warning" role="status">
+                    <svg class="icon icon--20" aria-hidden="true"><use href="#i-alert-triangle"></use></svg>
+                    <div class="alert__body">
+                        <p class="alert__title">Срок доступа истекает</p>
+                        <p class="alert__text">Доступ к «Репортер» закончится через 3 дня.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="alert alert--danger" role="alert">
+                    <svg class="icon icon--20" aria-hidden="true"><use href="#i-x-circle"></use></svg>
+                    <div class="alert__body">
+                        <p class="alert__title">Не удалось сохранить</p>
+                        <p class="alert__text">Проверьте соединение и повторите попытку.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="toast">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Toast</h3>
+                <p class="sb-item__desc">Всплывающее уведомление в правом нижнем углу, 360 px, белое, тень Popover; исчезает через 5 с, пауза при наведении. Из кода: <code>Magic.toast({ type: 'success', title, text })</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid sb-grid--wide">
+                <div class="toast" role="status">
+                    <span class="toast__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-info"></use></svg></span>
+                    <div class="toast__body">
+                        <p class="toast__title">Обновление портала</p>
+                        <p class="toast__text">В субботу с 22:00 до 23:00 сервисы будут недоступны.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="toast toast--success" role="status">
+                    <span class="toast__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+                    <div class="toast__body">
+                        <p class="toast__title">Заявка отправлена</p>
+                        <p class="toast__text">Доступ к «Data Base CC» будет выдан в течение дня.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="toast toast--warning" role="status">
+                    <span class="toast__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-alert-triangle"></use></svg></span>
+                    <div class="toast__body">
+                        <p class="toast__title">Срок доступа истекает</p>
+                        <p class="toast__text">Доступ к «Репортер» закончится через 3 дня.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="toast toast--danger" role="alert">
+                    <span class="toast__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-x-circle"></use></svg></span>
+                    <div class="toast__body">
+                        <p class="toast__title">Не удалось сохранить</p>
+                        <p class="toast__text">Проверьте соединение и повторите попытку.</p>
+                    </div>
+                    <button type="button" class="close-btn" data-dismiss aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                </div>
+            </div>
+            <div class="sb-row sb-row--tight" data-sb-omit>
+                <p class="sb-caption">Показать по-настоящему:</p>
+                <button type="button" class="btn btn--secondary btn--s" data-demo-toast="info">Info</button>
+                <button type="button" class="btn btn--secondary btn--s" data-demo-toast="success">Success</button>
+                <button type="button" class="btn btn--secondary btn--s" data-demo-toast="warning">Warning</button>
+                <button type="button" class="btn btn--secondary btn--s" data-demo-toast="danger">Danger</button>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="card">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Card</h3>
+                <p class="sb-item__desc">Link / Navigate — карточки «Избранного» (внешняя ссылка или переход внутрь): вся карточка — ссылка, hover — розовая рамка и текст. Content — карточка с текстом и действиями. Сетка — <code>.card-grid</code>, зазор 16.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="card-grid">
+                <a class="card card--link" href="#" target="_blank" rel="noopener">
+                    <span class="card__title">Data Base CC</span>
+                    <svg class="icon icon--20" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                </a>
+                <a class="card card--link" href="#">
+                    <span class="card__title">Мониторинг CC</span>
+                    <svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                </a>
+            </div>
+            <article class="card">
+                <header class="card__header">
+                    <span class="card__icon"><svg class="icon icon--20" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                    <h4 class="card__title text-h4">Data Base CC</h4>
+                </header>
+                <p class="card__text">Хранилище данных контакт-центра: выгрузки, отчёты и справочники для аналитиков.</p>
+                <footer class="card__footer">
+                    <button type="button" class="btn btn--secondary">Подробнее</button>
+                    <a class="btn btn--link" href="#"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external-link"></use></svg>Открыть</a>
+                </footer>
+            </article>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="accordion">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Accordion item</h3>
+                <p class="sb-item__desc">Раскрывающийся блок на нативном <code>&lt;details&gt;</code>: работает без JS, с клавиатуры и в поиске по странице. Общий <code>name="faq"</code> оставляет открытым только один пункт; высота анимируется через <code>interpolate-size</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-cell" style="max-inline-size: 640px">
+                <details class="accordion" name="faq" open>
+                    <summary class="accordion__header">Как запросить доступ к приложению?<svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+                    <p class="accordion__body">Откройте «Приложения», выберите нужное и нажмите «Запросить доступ». Заявка уйдёт владельцу приложения.</p>
+                </details>
+                <details class="accordion" name="faq">
+                    <summary class="accordion__header">Где посмотреть статус заявки?<svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+                    <p class="accordion__body">Все заявки собраны в разделе «Доступы»: там видно, кто и когда её рассматривает.</p>
+                </details>
+                <details class="accordion" name="faq">
+                    <summary class="accordion__header">Как добавить приложение в избранное?<svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+                    <p class="accordion__body">Нажмите на звёздочку рядом с приложением в каталоге — оно появится в «Избранном» и в списке «Закреплённые».</p>
+                </details>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="empty-state">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Empty state</h3>
+                <p class="sb-item__desc">Пустое состояние: «Избранное» без звёзд, поиск без результатов, пустая таблица.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview sb-preview--plain" data-snippet>
+            <div class="empty-state">
+                <span class="empty-state__icon"><svg class="icon icon--28" aria-hidden="true"><use href="#i-star"></use></svg></span>
+                <h4 class="empty-state__title text-h4">В избранном пока пусто</h4>
+                <p class="empty-state__text">Отметьте звёздочкой приложения, которыми пользуетесь чаще всего — они появятся здесь.</p>
+                <a class="btn btn--secondary" href="#"><svg class="icon icon--20" aria-hidden="true"><use href="#i-grid"></use></svg>Перейти к приложениям</a>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="modal">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Modal</h3>
+                <p class="sb-item__desc">Диалог 520 px (<code>.modal--l</code> — 720) на нативном <code>&lt;dialog&gt;</code>: фокус-ловушка, Esc, подложка <code>::backdrop</code> (color/bg/overlay) и блокировка прокрутки — средствами браузера. Кнопки — форма <code>method="dialog"</code>; клик по подложке закрывает. Ниже — вид окна поверх страницы.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-row" data-sb-omit>
+                <button type="button" class="btn btn--primary" data-modal-open="modal-request">Открыть «Запрос доступа»</button>
+                <button type="button" class="btn btn--danger" data-modal-open="modal-delete">Открыть «Удалить»</button>
+            </div>
+            <dialog class="modal" id="modal-request" aria-labelledby="modal-request-title">
+                <form method="dialog">
+                    <header class="modal__header">
+                        <h3 class="modal__title text-h3" id="modal-request-title">Запрос доступа</h3>
+                        <button type="submit" class="btn btn--ghost btn--icon btn--s" value="cancel" aria-label="Закрыть" formnovalidate><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </header>
+                    <div class="modal__body">
+                        <p>Опишите, для каких задач нужен доступ к «Data Base CC». Заявка уйдёт владельцу приложения.</p>
+                        <div class="field">
+                            <label class="field__label" for="modal-reason">Комментарий</label>
+                            <div class="field__control field__control--textarea">
+                                <textarea class="field__input" id="modal-reason" placeholder="Введите комментарий" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="modal__footer">
+                        <button type="submit" class="btn btn--secondary" value="cancel" formnovalidate>Отмена</button>
+                        <button type="submit" class="btn btn--primary" value="send">Отправить</button>
+                    </footer>
+                </form>
+            </dialog>
+            <dialog class="modal" id="modal-delete" aria-labelledby="modal-delete-title" role="alertdialog">
+                <form method="dialog">
+                    <header class="modal__header">
+                        <span class="modal__icon"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"></use></svg></span>
+                        <h3 class="modal__title text-h3" id="modal-delete-title">Удалить приложение?</h3>
+                        <button type="submit" class="btn btn--ghost btn--icon btn--s" value="cancel" aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </header>
+                    <div class="modal__body">
+                        <p>«Реестр изменений на портале» исчезнет из каталога у всех пользователей. Действие нельзя отменить.</p>
+                    </div>
+                    <footer class="modal__footer">
+                        <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Отмена</button>
+                        <button type="submit" class="btn btn--danger" value="delete">Удалить</button>
+                    </footer>
+                </form>
+            </dialog>
+            <div class="sb-overlay-demo" data-sb-omit>
+                <div class="modal modal--static" role="presentation">
+                    <header class="modal__header">
+                        <h3 class="modal__title text-h3">Запрос доступа</h3>
+                        <button type="button" class="btn btn--ghost btn--icon btn--s" aria-label="Закрыть"><svg class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </header>
+                    <div class="modal__body">
+                        <p>Опишите, для каких задач нужен доступ к «Data Base CC». Заявка уйдёт владельцу приложения.</p>
+                    </div>
+                    <footer class="modal__footer">
+                        <button type="button" class="btn btn--secondary">Отмена</button>
+                        <button type="button" class="btn btn--primary">Отправить</button>
+                    </footer>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+</section>
+
+    </main>
+</div>
+</body>
+</html>
