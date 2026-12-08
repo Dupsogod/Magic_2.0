@@ -689,12 +689,15 @@
             n('stepper', { current: 2 }),
             n('grid', { cols: '2-1', gap: '24' }, [
                 [n('section', { title: 'Данные заявки' }, [[
-                    n('select', { label: 'Приложение', labelPos: 'inline', options: 'Data Base CC\nМониторинг CC\nРепортер\nОпросы', value: 'Data Base CC' }),
-                    n('radio', { legend: 'Уровень доступа', name: 'access' }),
-                    n('input', { label: 'Срок доступа до', labelPos: 'inline', type: 'date', placeholder: 'ДД.ММ.ГГГГ' }),
-                    n('textarea', { label: 'Для каких задач нужен доступ', required: true }),
-                    n('switch', { label: 'Уведомить меня о решении на почту' }),
-                    n('buttons', { items: 'Отмена | secondary\nОтправить заявку | primary' }),
+                    n('form', { action: '/requests', method: 'post' }, [[
+                        n('select', { label: 'Приложение', labelPos: 'inline', options: 'Data Base CC\nМониторинг CC\nРепортер\nОпросы', value: 'Data Base CC' }),
+                        n('select', { label: 'Подразделение', labelPos: 'inline', native: true, name: 'department', options: '1 | Финансы\n2 | Бухгалтерия\n3 | Сервисы' }),
+                        n('input', { label: 'Срок доступа до', labelPos: 'inline', type: 'date', placeholder: 'ДД.ММ.ГГГГ' }),
+                        n('radio', { legend: 'Уровень доступа', name: 'access' }),
+                        n('textarea', { label: 'Для каких задач нужен доступ', required: true }),
+                        n('switch', { label: 'Уведомить меня о решении на почту' }),
+                        n('buttons', { items: 'Отмена | secondary\nОтправить заявку | primary' }),
+                    ]]),
                 ]])],
                 [
                     n('alert', { type: 'info', title: 'Срок рассмотрения', text: 'Владелец приложения отвечает в течение рабочего дня.', closable: false }),

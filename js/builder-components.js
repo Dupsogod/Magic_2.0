@@ -90,6 +90,18 @@
         render: (p, ctx, slots) => `<section class="card">${p.title ? `<h3 class="card__title text-h4">${esc(p.title)}</h3>` : ''}<div class="layout layout--gap-${p.gap}"${ctx.slot(0)}>${slots[0]}</div></section>`,
     });
 
+    def('form', {
+        name: 'Форма', group: 'Макет', icon: 'edit',
+        props: { action: '', method: 'post', gap: '16' },
+        fields: [
+            { key: 'action', label: 'Адрес отправки (action)', type: 'text' },
+            { key: 'method', label: 'Метод', type: 'select', options: opt(['post', 'POST'], ['get', 'GET'], ['dialog', 'dialog (внутри окна)']) },
+            { key: 'gap', label: 'Отступ между полями', type: 'select', options: opt(['12', '12 px'], ['16', '16 px'], ['24', '24 px']) },
+        ],
+        slots: () => 1,
+        render: (p, ctx, slots) => `<form class="form${p.gap === '16' ? '' : ` form--gap-${p.gap}`}"${p.action ? ` action="${esc(p.action)}"` : ''} method="${p.method}"${ctx.slot(0)}>${slots[0]}</form>`,
+    });
+
     def('divider', {
         name: 'Разделитель', group: 'Макет', icon: 'minus',
         props: {}, fields: [],
@@ -238,16 +250,26 @@
 
     def('select', {
         name: 'Выпадающий список', group: 'Формы', icon: 'chevron-down',
-        props: { label: 'Подразделение', labelPos: 'top', name: '', placeholder: 'Выберите значение', options: 'Финансы и бухгалтерия\nРабота с контрагентами\nАдм. документы', value: '', size: '', helper: '', error: false, disabled: false },
+        props: { label: 'Подразделение', labelPos: 'top', native: false, name: '', placeholder: 'Выберите значение', options: 'Финансы и бухгалтерия\nРабота с контрагентами\nАдм. документы', value: '', size: '', helper: '', required: false, error: false, disabled: false },
         fields: [
             FIELD_COMMON[0], FIELD_COMMON[1],
+            { key: 'native', label: 'Нативный <select> (варианты отдаёт сервер)', type: 'checkbox' },
             { key: 'name', label: 'Имя поля (name)', type: 'text' },
             { key: 'placeholder', label: 'Плейсхолдер', type: 'text' },
-            { key: 'options', label: 'Варианты', type: 'lines', hint: 'По одному в строке' },
+            { key: 'options', label: 'Варианты', type: 'lines', hint: 'По одному в строке; для нативного можно «значение | текст»' },
             { key: 'value', label: 'Выбрано', type: 'text', hint: 'Текст одного из вариантов' },
-            FIELD_COMMON[2], FIELD_COMMON[3], FIELD_COMMON[5], FIELD_COMMON[6],
+            FIELD_COMMON[2], FIELD_COMMON[3], FIELD_COMMON[4], FIELD_COMMON[5], FIELD_COMMON[6],
         ],
         render: (p, ctx) => {
+            if (p.native) {
+                const opts = lines(p.options).map((l) => {
+                    const [a, b] = parts(l);
+                    const [val, text] = b === undefined ? [a, a] : [a, b];
+                    return `<option value="${esc(val)}"${text === p.value ? ' selected' : ''}>${esc(text)}</option>`;
+                }).join('');
+                const control = `<div class="field__control"><select class="field__input" id="${ctx.uid('in')}"${p.name ? ` name="${esc(p.name)}"` : ''}${p.required ? ' required' : ''}${p.disabled ? ' disabled' : ''}><option value="">${esc(p.placeholder)}</option>${opts}</select></div>`;
+                return field(p, ctx, control);
+            }
             const label = ctx.uid('lbl');
             const list = ctx.uid('list');
             const val = ctx.uid('val');

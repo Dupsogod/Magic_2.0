@@ -327,6 +327,7 @@
 
 /* Образцы цветов */
 .sb-swatches {
+    inline-size: 100%;          /* в .sb-col (align-items: flex-start) сетка иначе сжимается в одну колонку */
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: var(--spacing-16);
@@ -372,6 +373,7 @@
 
 /* Шкала типографики */
 .sb-type {
+    inline-size: 100%;
     display: grid;
     grid-template-columns: 180px 1fr;
     align-items: baseline;

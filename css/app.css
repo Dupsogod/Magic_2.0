@@ -1757,13 +1757,13 @@ body.sidebar-collapsed .header-search {
 
 /* Error — красная рамка и текст под полем */
 .field.field--error .field__control,
-.field:has(.field__input:user-invalid) .field__control {
+.field:has(.field__input:user-invalid, select:user-invalid) .field__control {
     background: var(--color-bg-surface);
     box-shadow: inset 0 0 0 1.5px var(--color-status-danger-solid), var(--ring-danger);
 }
 
 /* Disabled */
-.field:has(.field__input:disabled, .field__control:disabled) {
+.field:has(.field__input:disabled, .field__control:disabled, select:disabled) {
     & .field__label,
     & .field__helper {
         color: var(--color-text-disabled);
@@ -1776,7 +1776,7 @@ body.sidebar-collapsed .header-search {
         cursor: not-allowed;
     }
 
-    & .field__input {
+    & :is(.field__input, select) {
         color: var(--color-text-disabled);
         cursor: not-allowed;
 
@@ -1810,7 +1810,7 @@ body.sidebar-collapsed .header-search {
 }
 
 .field--error .field__helper,
-.field:has(.field__input:user-invalid) .field__helper,
+.field:has(.field__input:user-invalid, select:user-invalid) .field__helper,
 .field__error {
     color: var(--color-status-danger-text);
 }
@@ -1959,6 +1959,78 @@ body.sidebar-collapsed .header-search {
 
 .field:has(.select__trigger:disabled) .select__value {
     color: var(--color-text-disabled);
+}
+
+/* Нативный <select> — когда варианты отдаёт сервер (Blade, html()->select()).
+   Рекомендуемая разметка — select как поле ввода внутри обёртки:
+     <div class="field__control">
+         <select class="field__input" name="…">…</select>
+     </div>
+   Поддержаны и другие варианты:
+   • у <select> стоит класс .field__control (с select__trigger или без)
+     внутри обёртки .field__control — вложенное «поле в поле» сбрасывается,
+     рамка, hover и фокус остаются только у обёртки (иначе рамка двойная);
+   • <select class="field__control"> без обёртки — сам выглядит как поле.
+   Стрелка — chevron-down фоном (цвет color/icon/default), пустой выбранный
+   <option value=""> показывается цветом плейсхолдера. */
+select.field__input,
+select.field__control {
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    border: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236A8398' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 20px;
+    color: var(--color-text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    outline: none;
+    cursor: pointer;
+
+    &:has(> option:checked[value='']) { color: var(--color-text-placeholder); }
+
+    & option { color: var(--color-text-primary); }
+
+    .field--l & { font-size: 16px; }
+
+    &:disabled { cursor: not-allowed; }
+}
+
+/* select — поле ввода внутри обёртки */
+select.field__input {
+    padding: 0 28px 0 0;
+    background-position: right center;
+}
+
+/* select сам является полем */
+select.field__control {
+    padding-inline-end: 40px;
+    background-position: right 12px center;
+
+    .field--l & {
+        padding-inline-end: 44px;
+        background-position: right 16px center;
+    }
+}
+
+/* select.field__control внутри обёртки .field__control: без второй рамки.
+   Селекторы перечислены с состояниями, чтобы перекрыть hover/фокус/ошибку поля. */
+.field__control > select.field__control,
+.field__control > select.field__control:hover,
+.field__control > select.field__control:focus-within,
+.field .field__control > select.field__control,
+.field .field__control > select.field__control:user-invalid {
+    align-self: stretch;
+    min-block-size: 0;
+    padding: 0 28px 0 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-position: right center;
+    box-shadow: none;
 }
 
 /* Multiselect — теги внутри поля, поле растёт по высоте */
@@ -4223,3 +4295,50 @@ html:has(dialog.modal[open]:modal) {
 
 /* Пустое состояние — по центру контейнера */
 .empty-state { margin-inline: auto; }
+
+/* ------------------------------------------------------------
+   Form — группа полей формы
+   <form class="form"> … поля … <div class="form__actions">кнопки</div></form>
+   Поля идут столбиком с отступом 16 px (--form-gap). Отступ задаётся
+   через gap, поэтому он появляется только МЕЖДУ элементами: если поле
+   одно — отступов нет. Скрытые элементы (input type="hidden",
+   style="display: none") места и отступа не занимают.
+   ------------------------------------------------------------ */
+.form {
+    --form-gap: var(--spacing-16);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-gap);
+    min-inline-size: 0;
+    margin: 0;
+}
+
+.form--gap-12 { --form-gap: var(--spacing-12); }
+.form--gap-24 { --form-gap: var(--spacing-24); }
+
+/* Кнопки формы — в ряд, справа; отделены от полей чуть сильнее */
+.form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-12);
+    margin-block-start: var(--spacing-8);
+}
+
+.form__actions--start { justify-content: flex-start; }
+
+/* Формы проекта без класса .form, в которых стоят поля библиотеки,
+   получают те же отступы. :where() — нулевая специфичность: любой
+   собственный класс формы (как .auth-form на экране входа) сильнее. */
+:where(form:has(> :is(.field, .check, .choice-group, .form__actions))) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-gap, var(--spacing-16));
+}
+
+/* Чекбоксы, переключатели и одиночные кнопки в форме не растягиваются */
+:where(.form, form) > :where(.check, .btn) {
+    align-self: flex-start;
+}
+

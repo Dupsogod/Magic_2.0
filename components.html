@@ -111,7 +111,9 @@
             <a class="menu__item" href="#input-inline">Input · подпись слева</a>
             <a class="menu__item" href="#textarea">Textarea</a>
             <a class="menu__item" href="#select">Select</a>
+            <a class="menu__item" href="#select-native">Select · нативный</a>
             <a class="menu__item" href="#menu">Menu item / Dropdown menu</a>
+            <a class="menu__item" href="#form">Form</a>
             <a class="menu__item" href="#search">Search</a>
             <a class="menu__item" href="#number-input">Number input</a>
         </div>
@@ -163,7 +165,7 @@
     <main class="sb-main" id="main">
         <div class="sb-intro">
             <h1 class="text-h1">Компоненты Magic 2.0</h1>
-            <p>36 компонентов из Figma (страница «Компоненты», разделы 01–08), свёрстанных на HTML, CSS и JS без фреймворков и сборщиков. Состояния живые: наведите, нажмите, пройдитесь клавиатурой. Кнопка <b>«Скопировать вёрстку»</b> у каждого компонента копирует чистую разметку — без обёрток этой витрины.</p>
+            <p>38 компонентов из Figma (страница «Компоненты», разделы 01–08), свёрстанных на HTML, CSS и JS без фреймворков и сборщиков. Состояния живые: наведите, нажмите, пройдитесь клавиатурой. Кнопка <b>«Скопировать вёрстку»</b> у каждого компонента копирует чистую разметку — без обёрток этой витрины.</p>
             <p>Компоненты используют те же токены, что портал и экран входа: стили добавлены в <code>css/app.css</code>, поведение — в <code>js/components.js</code>. Иконки берутся из SVG-спрайта (раздел «Иконки»). Значения <code>id</code> в скопированной разметке сделайте уникальными на своей странице.</p>
             <div class="sb-row sb-row--tight">
                 <button type="button" class="btn btn--primary" data-copy="setup-src"><svg class="icon icon--20" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать подключение</span></button>
@@ -988,6 +990,99 @@
         <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
     </article>
 
+    <article class="sb-item" id="select-native">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Select · нативный</h3>
+                <p class="sb-item__desc">Обычный <code>&lt;select&gt;</code> — когда варианты отдаёт сервер (Blade, <code>html()-&gt;select()</code>). Рекомендуемая разметка: <code>&lt;select class="field__input"&gt;</code> внутри <code>.field__control</code>. Если у самого select стоит <code>field__control select__trigger</code> (как в проекте), вложенная рамка сбрасывается — рамка, hover и фокус остаются у обёртки. Пустой <code>&lt;option value=""&gt;</code> показывается как плейсхолдер; ошибку подсвечивает <code>required</code> после выбора или <code>.field--error</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid">
+                <div class="field">
+                    <label class="field__label" for="ns-1">Номер программы</label>
+                    <div class="field__control">
+                        <select class="field__input" id="ns-1" name="prognum">
+                            <option value="">Выберите значение</option>
+                            <option value="1">Программа лояльности</option>
+                            <option value="2">Возврат по жалобе</option>
+                            <option value="3">Компенсация комиссии</option>
+                            <option value="4">Подарок клиенту</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="ns-2">Номер программы</label>
+                    <div class="field__control">
+                        <select class="field__input" id="ns-2" name="prognum">
+                            <option value="">Выберите значение</option>
+                            <option value="1">Программа лояльности</option>
+                            <option value="2" selected>Возврат по жалобе</option>
+                            <option value="3">Компенсация комиссии</option>
+                            <option value="4">Подарок клиенту</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field field--error">
+                    <label class="field__label" for="ns-3">Номер программы</label>
+                    <div class="field__control">
+                        <select class="field__input" id="ns-3" name="prognum">
+                            <option value="">Выберите значение</option>
+                            <option value="1">Программа лояльности</option>
+                            <option value="2">Возврат по жалобе</option>
+                            <option value="3">Компенсация комиссии</option>
+                            <option value="4">Подарок клиенту</option>
+                        </select>
+                    </div>
+                    <p class="field__helper">Выберите программу</p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="ns-4">Номер программы</label>
+                    <div class="field__control">
+                        <select class="field__input" id="ns-4" name="prognum" disabled>
+                            <option value="">Выберите значение</option>
+                            <option value="1">Программа лояльности</option>
+                            <option value="2">Возврат по жалобе</option>
+                            <option value="3">Компенсация комиссии</option>
+                            <option value="4">Подарок клиенту</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field field--l">
+                    <label class="field__label" for="ns-5">Номер программы</label>
+                    <div class="field__control">
+                        <select class="field__input" id="ns-5" name="prognum">
+                            <option value="">Выберите значение</option>
+                            <option value="1">Программа лояльности</option>
+                            <option value="2">Возврат по жалобе</option>
+                            <option value="3">Компенсация комиссии</option>
+                            <option value="4" selected>Подарок клиенту</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="sb-col" style="inline-size: 100%; max-inline-size: 640px; align-items: stretch">
+                <p class="sb-caption">Разметка проекта: у select классы field__control select__trigger — рамка одна</p>
+                <div class="field field--inline">
+                    <label class="field__label" for="ns-6">Номер программы L/причина</label>
+                    <div class="field__control">
+                        <select class="field__control select__trigger" id="ns-6" name="prognum" required>
+                            <option value="">Выберите значение</option>
+                            <option value="1">Программа лояльности</option>
+                            <option value="2">Возврат по жалобе</option>
+                            <option value="3">Компенсация комиссии</option>
+                            <option value="4">Подарок клиенту</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
     <article class="sb-item" id="menu">
         <header class="sb-item__head">
             <div class="sb-item__titles">
@@ -1018,6 +1113,65 @@
                         <hr class="menu__divider">
                         <button type="button" class="menu__item" role="menuitem"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"></use></svg><span class="menu__label">Удалить</span></button>
                     </div>
+                </div>
+            </div>
+        </div>
+        <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>
+    </article>
+
+    <article class="sb-item" id="form">
+        <header class="sb-item__head">
+            <div class="sb-item__titles">
+                <h3 class="text-h4">Form</h3>
+                <p class="sb-item__desc">Группа полей — <code>&lt;form class="form"&gt;</code>: поля идут столбиком с отступом 16 px, кнопки — в <code>.form__actions</code> справа. Отступ задан через <code>gap</code>, поэтому он есть только между элементами: одно поле — без отступов; скрытые поля и блоки с <code>display: none</code> отступ не добавляют. Формы проекта без класса <code>.form</code>, в которых стоят поля библиотеки, получают такие же отступы автоматически. Шаг меняют модификаторы <code>.form--gap-12</code> / <code>--gap-24</code>.</p>
+            </div>
+            <div class="sb-item__tools">
+                <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
+            </div>
+        </header>
+        <div class="sb-preview " data-snippet>
+            <div class="sb-grid sb-grid--wide">
+                <form class="form" action="#" method="post">
+                    <div class="field field--inline">
+                        <label class="field__label" for="fm-id">ID Mailstream</label>
+                        <div class="field__control">
+                            <input class="field__input" id="fm-id" name="mailstream" type="text" inputmode="numeric" placeholder="Только цифры">
+                        </div>
+                    </div>
+                    <div class="field field--inline">
+                        <label class="field__label" for="fm-name">ФИО клиента</label>
+                        <div class="field__control">
+                            <input class="field__input" id="fm-name" name="fio" type="text" placeholder="Иванов Иван Иванович">
+                        </div>
+                    </div>
+                    <div class="field field--inline">
+                        <label class="field__label" for="fm-prog">Номер программы</label>
+                        <div class="field__control">
+                            <select class="field__input" id="fm-prog" name="prognum">
+                                <option value="">Выберите значение</option>
+                                <option value="1">Программа лояльности</option>
+                                <option value="2">Возврат по жалобе</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="hidden" name="_token" value="…">
+                    <label class="check"><input class="checkbox" type="checkbox" name="gift">Подарок</label>
+                    <div class="form__actions">
+                        <button type="reset" class="btn btn--secondary">Отмена</button>
+                        <button type="submit" class="btn btn--primary">Сохранить</button>
+                    </div>
+                </form>
+                <div class="sb-col" style="align-items: stretch">
+                    <p class="sb-caption">Одно поле — отступов нет</p>
+                    <form class="form" action="#" method="get" role="search">
+                        <div class="field search" data-search>
+                            <div class="field__control">
+                                <svg class="icon icon--20" aria-hidden="true"><use href="#i-search"></use></svg>
+                                <input class="field__input" type="search" name="q" placeholder="Поиск по реестру" aria-label="Поиск по реестру">
+                                <button type="button" class="field__action" data-clear aria-label="Очистить"><svg class="icon icon--20" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
