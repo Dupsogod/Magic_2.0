@@ -943,15 +943,13 @@ body.sidebar-collapsed .header-search {
 }
 
 .apps-grid__col {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
+    column-count: 4;
+    column-gap: 40px;
 }
 
 .app-listing {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    display: inline-block;
+    margin-bottom: 40px;
 }
 
 .app-listing__body {
@@ -2293,6 +2291,15 @@ select.field__control {
         margin-block-end: var(--spacing-12);
         padding: 0;
     }
+}
+
+/* Варианты в ряд — с переносом, если не помещаются */
+.choice-group--inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--spacing-24);
+    row-gap: var(--spacing-12);
 }
 
 /* Switch — <input type="checkbox" role="switch"> */
@@ -4342,3 +4349,65 @@ html:has(dialog.modal[open]:modal) {
     align-self: flex-start;
 }
 
+/* ------------------------------------------------------------
+   Группа выбора как поле формы — <fieldset class="field">
+   Подпись группы — <legend class="field__label">, варианты —
+   .choice-group (столбиком) или .choice-group--inline (в ряд):
+
+   <fieldset class="field field--inline">
+       <legend class="field__label">Подарок</legend>
+       <div class="choice-group choice-group--inline">
+           <label class="check"><input class="radio" type="radio" name="present" value="1" checked>Да</label>
+           <label class="check"><input class="radio" type="radio" name="present" value="0">Нет</label>
+       </div>
+   </fieldset>
+
+   Скринридер читает «Подарок, группа, Да, выбрано, 1 из 2».
+   Так же собираются группы чекбоксов. Неактивна вся группа —
+   атрибут disabled у <fieldset>.
+   ------------------------------------------------------------ */
+fieldset.field {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Обычный <legend> браузер рисует «в рамке» fieldset, вне flex/grid.
+   С float он становится обычным дочерним элементом и встаёт в раскладку
+   поля: над вариантами или в колонку подписей (.field--inline).
+   Сам float внутри flex/grid игнорируется. */
+fieldset.field > legend.field__label {
+    float: inline-start;
+    padding: 0;
+}
+
+/* Подпись слева: строка группы по высоте как поле (40 px),
+   подпись — по первой строке вариантов */
+.field--inline > .choice-group {
+    min-block-size: 40px;
+    padding-block: var(--spacing-10);
+    align-content: center;
+}
+
+.field--inline:has(> .choice-group) > .field__label {
+    align-self: start;
+    padding-block-start: var(--spacing-10);
+}
+
+fieldset.field:disabled > .field__label {
+    color: var(--color-text-disabled);
+}
+
+
+/* Узкий экран: поле в столбик — без выравнивания по высоте поля */
+@media (max-width: 600px) {
+    .field--inline > .choice-group {
+        min-block-size: 0;
+        padding-block: 0;
+    }
+
+    .field--inline:has(> .choice-group) > .field__label {
+        padding-block-start: 0;
+    }
+}

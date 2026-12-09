@@ -145,6 +145,10 @@ Blade-шаблонам, а css/app.css и js/*.js — те же файлы, чт
   нативный <select> для списков с сервера: <select class="field__input">
   внутри .field__control (класс .field__control на самом select тоже
   поддержан — вторая рамка не появляется);
+• группа radio/чекбоксов — <fieldset class="field"> с подписью
+  <legend class="field__label">; варианты столбиком (.choice-group)
+  или в ряд (.choice-group--inline); с .field--inline подпись встаёт
+  в колонку подписей формы;
 • форма — <form class="form">: поля столбиком с отступом 16 px только
   между элементами (одно поле — без отступов), кнопки — .form__actions.
   Формы без класса .form с полями библиотеки получают те же отступы.

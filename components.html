@@ -1291,20 +1291,67 @@
         <header class="sb-item__head">
             <div class="sb-item__titles">
                 <h3 class="text-h4">Radio</h3>
-                <p class="sb-item__desc">Одиночный выбор из группы. Группу собирайте в <code>&lt;fieldset class="choice-group"&gt;</code> вертикально с шагом 12.</p>
+                <p class="sb-item__desc">Одиночный выбор из группы. Группа — <code>&lt;fieldset class="field"&gt;</code> с подписью <code>&lt;legend class="field__label"&gt;</code>: скринридер читает «Подарок, группа, Да, выбрано, 1 из 2», у каждого варианта свой <code>&lt;label&gt;</code>. Варианты столбиком — <code>.choice-group</code> (шаг 12), в ряд — <code>.choice-group--inline</code> (шаг 24, с переносом). С <code>.field--inline</code> подпись встаёт в колонку подписей формы. Так же собираются группы чекбоксов; неактивна вся группа — <code>disabled</code> у <code>&lt;fieldset&gt;</code>.</p>
             </div>
             <div class="sb-item__tools">
                 <button type="button" class="btn btn--secondary btn--s" data-copy><svg class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>Скопировать вёрстку</span></button>
             </div>
         </header>
         <div class="sb-preview " data-snippet>
-            <div class="sb-row sb-row--top">
-                <fieldset class="choice-group">
-                    <legend class="field__label">Уровень доступа</legend>
-                    <label class="check"><input class="radio" type="radio" name="access" value="read" checked>Чтение</label>
-                    <label class="check"><input class="radio" type="radio" name="access" value="write">Чтение и запись</label>
-                    <label class="check"><input class="radio" type="radio" name="access" value="admin" disabled>Администратор</label>
-                </fieldset>
+            <div class="sb-grid sb-grid--wide">
+                <div class="sb-cell">
+                    <p class="sb-caption">Подпись сверху · столбиком</p>
+                    <fieldset class="field">
+                        <legend class="field__label">Уровень доступа</legend>
+                        <div class="choice-group">
+                            <label class="check"><input class="radio" type="radio" name="access" value="read" checked>Чтение</label>
+                            <label class="check"><input class="radio" type="radio" name="access" value="write">Чтение и запись</label>
+                            <label class="check"><input class="radio" type="radio" name="access" value="admin" disabled>Администратор</label>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="sb-cell">
+                    <p class="sb-caption">Подпись сверху · в ряд</p>
+                    <fieldset class="field">
+                        <legend class="field__label">Баланс / внебаланс</legend>
+                        <div class="choice-group choice-group--inline">
+                            <label class="check"><input class="radio" type="radio" name="balance" value="balance" checked>Баланс</label>
+                            <label class="check"><input class="radio" type="radio" name="balance" value="offbalance">Внебаланс</label>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="sb-col" style="inline-size: 100%; max-inline-size: 640px; align-items: stretch">
+                <p class="sb-caption">Подпись слева · в ряд — в форме рядом с другими полями</p>
+                <form class="form" action="#" method="post">
+                    <div class="field field--inline">
+                        <label class="field__label" for="rd-product">Продукт</label>
+                        <div class="field__control">
+                            <input class="field__input" id="rd-product" type="text" placeholder="Автоматическое значение по номеру договора">
+                        </div>
+                    </div>
+                    <fieldset class="field field--inline">
+                        <legend class="field__label">Подарок</legend>
+                        <div class="choice-group choice-group--inline">
+                            <label class="check"><input class="radio" type="radio" name="present" value="1" checked>Да</label>
+                            <label class="check"><input class="radio" type="radio" name="present" value="0">Нет</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="field field--inline">
+                        <legend class="field__label">Где находится счёт</legend>
+                        <div class="choice-group choice-group--inline">
+                            <label class="check"><input class="radio" type="radio" name="bank" value="rencredit" checked>Ренессанс</label>
+                            <label class="check"><input class="radio" type="radio" name="bank" value="other">Другой банк</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="field field--inline" disabled>
+                        <legend class="field__label">Канал связи</legend>
+                        <div class="choice-group choice-group--inline">
+                            <label class="check"><input class="checkbox" type="checkbox" name="channel" value="email" checked>Почта</label>
+                            <label class="check"><input class="checkbox" type="checkbox" name="channel" value="sms">СМС</label>
+                        </div>
+                    </fieldset>
+                </form>
             </div>
         </div>
         <details class="sb-code"><summary><svg class="icon icon--16" aria-hidden="true"><use href="#i-chevron-down"></use></svg> Показать код</summary><pre><code></code></pre></details>

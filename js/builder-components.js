@@ -346,17 +346,27 @@
 
     def('radio', {
         name: 'Радиокнопки', group: 'Формы', icon: 'check-circle',
-        props: { legend: 'Уровень доступа', name: 'access', options: 'Чтение\nЧтение и запись\nАдминистратор', checked: 1 },
+        props: { legend: 'Уровень доступа', labelPos: 'top', inline: false, name: 'access', options: 'Чтение\nЧтение и запись\nАдминистратор', checked: 1, helper: '', error: false, disabled: false },
         fields: [
-            { key: 'legend', label: 'Заголовок группы', type: 'text' },
+            { key: 'legend', label: 'Подпись группы', type: 'text' },
+            { key: 'labelPos', label: 'Подпись', type: 'select', options: LABEL_POS },
+            { key: 'inline', label: 'Варианты в ряд', type: 'checkbox' },
             { key: 'name', label: 'Имя группы (name)', type: 'text' },
-            { key: 'options', label: 'Варианты', type: 'lines', hint: 'По одному в строке' },
+            { key: 'options', label: 'Варианты', type: 'lines', hint: 'По одному в строке; можно «значение | текст»' },
             { key: 'checked', label: 'Выбран вариант №', type: 'number' },
+            { key: 'helper', label: 'Подсказка / текст ошибки', type: 'text' },
+            { key: 'error', label: 'Состояние ошибки', type: 'checkbox' },
+            { key: 'disabled', label: 'Неактивна', type: 'checkbox' },
         ],
         render: (p, ctx) => {
             const name = esc(p.name || ctx.uid('r'));
-            const items = lines(p.options).map((o, i) => `<label class="check"><input class="radio" type="radio" name="${name}" value="${esc(o)}"${i + 1 === Number(p.checked) ? ' checked' : ''}>${esc(o)}</label>`).join('');
-            return `<fieldset class="choice-group"><legend class="field__label">${esc(p.legend)}</legend>${items}</fieldset>`;
+            const items = lines(p.options).map((l, i) => {
+                const [a, b] = parts(l);
+                const [val, text] = b === undefined ? [a, a] : [a, b];
+                return `<label class="check"><input class="radio" type="radio" name="${name}" value="${esc(val)}"${i + 1 === Number(p.checked) ? ' checked' : ''}>${esc(text)}</label>`;
+            }).join('');
+            const cls = `field${p.labelPos === 'inline' ? ' field--inline' : ''}${p.error ? ' field--error' : ''}`;
+            return `<fieldset class="${cls}"${p.disabled ? ' disabled' : ''}><legend class="field__label">${esc(p.legend)}</legend><div class="choice-group${p.inline ? ' choice-group--inline' : ''}">${items}</div>${p.helper ? `<p class="field__helper">${esc(p.helper)}</p>` : ''}</fieldset>`;
         },
     });
 
